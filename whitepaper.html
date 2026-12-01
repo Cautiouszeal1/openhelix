@@ -1,464 +1,515 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5LTFRSCD');</script>
-<!-- End Google Tag Manager -->
-<script>
-/* OpenHelix analytics events -> GTM dataLayer. No wallet addresses or personal data are sent. */
-window.ohTrack=function(e,p){try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}catch(_){}};
-document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.href||'';
- try{if(/pancakeswap\.finance|app\.uniswap\.org|lfj\.gg|traderjoexyz\.com/.test(h))ohTrack('add_liquidity_click',{dex:new URL(h).hostname});
- else if(/\.(xlsx|csv|pptx|json)(\?|$)/i.test(h))ohTrack('file_download_click',{file_name:h.split('/').pop().split('?')[0]});}catch(_){}},true);
-</script>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>OpenHelix — Whitepaper</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenHelix PHELIX — Expanded Standard Whitepaper</title>
 <style>
-:root{--void:#050310;--void-2:#0a0718;--panel:#0e0a1e;--panel-2:#120c24;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);--crimson:#e6103a;--crimson-2:#ff2050;--violet:#7b2bff;--ink:#f4eef3;--ink-2:#b9aec4;--ink-3:#7d7390;--ok:#2bd47a;--warn:#ffb020}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Sora',sans-serif;background:var(--void);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:'Chakra Petch',sans-serif;letter-spacing:-.01em}
-::selection{background:var(--crimson);color:#fff}
-a{color:var(--crimson-2);text-decoration:none}
-.bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
-.bg::before{content:"";position:absolute;top:-20%;right:-10%;width:680px;height:680px;background:radial-gradient(circle,rgba(230,16,58,.32),transparent 65%);filter:blur(22px)}
-.bg::after{content:"";position:absolute;bottom:-25%;left:-15%;width:620px;height:620px;background:radial-gradient(circle,rgba(123,43,255,.2),transparent 62%);filter:blur(30px)}
-.grid{position:fixed;inset:0;z-index:-2;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 60% 0,#000,transparent 70%);mask-image:radial-gradient(ellipse 80% 60% at 60% 0,#000,transparent 70%)}
-.diamond{width:8px;height:8px;background:var(--crimson);transform:rotate(45deg);display:inline-block;flex:none}
-.bevel-sm{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-.btn{font-family:'Chakra Petch';font-weight:600;font-size:13.5px;cursor:pointer;border:none;padding:11px 20px;transition:.2s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.btn-primary{background:var(--crimson);color:#fff}.btn-primary:hover{background:var(--crimson-2);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}.btn-ghost:hover{border-color:var(--crimson);background:rgba(230,16,58,.08)}
-.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 24px;border-bottom:1px solid var(--line);background:rgba(8,5,18,.72);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:11px;font-family:'Chakra Petch';font-weight:700;font-size:18px}
-.brand img{width:26px;height:26px;filter:drop-shadow(0 0 8px rgba(230,16,58,.5))}
-.brand b{color:var(--crimson-2)}.brand .tag{font-size:10px;letter-spacing:.2em;color:var(--ink-3);border:1px solid var(--line);padding:3px 8px;text-transform:uppercase}
-.topnav{display:flex;gap:22px;margin-left:auto;margin-right:18px}
-.topnav a{color:var(--ink-2);font-family:'Chakra Petch';font-weight:500;font-size:14px}.topnav a:hover{color:#fff}
-.wrap{max-width:880px;margin:0 auto;padding:40px 24px 90px}
-/* hero */
-.hero{border:1px solid var(--line);background:linear-gradient(160deg,rgba(230,16,58,.14),rgba(123,43,255,.06));padding:38px 30px;position:relative;overflow:hidden}
-.hero .eyebrow{font-family:'Chakra Petch';font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--crimson-2);border:1px solid var(--line-2);display:inline-block;padding:5px 12px;border-radius:30px;margin-bottom:18px}
-.hero h1{font-size:38px;line-height:1.05;margin-bottom:16px}
-.hero p{color:var(--ink-2);font-size:15.5px;max-width:680px}
-.hero .actions{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-.stat{border:1px solid var(--line);background:var(--panel);padding:16px}
-.stat .n{font-family:'Chakra Petch';font-weight:700;font-size:26px;color:#fff}
-.stat .l{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
-/* sections */
-.sec{padding:36px 0 6px;border-top:1px solid var(--line);margin-top:30px;scroll-margin-top:80px}
-.sec .num{font-family:'Chakra Petch';font-size:11px;letter-spacing:.2em;color:var(--crimson-2)}
-.sec .num::before{content:"";display:block;width:46px;height:3px;background:var(--crimson);margin-bottom:10px}
-.sec h2{font-size:27px;line-height:1.12;margin:6px 0 12px}
-.sec .lead{color:var(--ink-2);font-size:15px;margin-bottom:18px}
-.block{border:1px solid var(--line);background:var(--panel);padding:22px;margin-top:16px}
-.block h3{font-size:18px;margin-bottom:8px}
-.block p{color:var(--ink-2);font-size:14.5px}
-.tag2{font-family:'Chakra Petch';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson-2);border:1px solid var(--line-2);display:inline-block;padding:4px 11px;border-radius:30px;margin-bottom:12px}
-.li{display:flex;gap:11px;align-items:flex-start;margin:10px 0;color:var(--ink-2);font-size:14.5px}
-.li .diamond{margin-top:6px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.card{border:1px solid var(--line);background:var(--panel);padding:20px}
-.card h4{font-size:16px;margin-bottom:6px}
-.card .role{font-family:'Chakra Petch';font-size:12.5px;color:var(--crimson-2);margin-bottom:8px}
-.card p{color:var(--ink-2);font-size:14px}
-.pill-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.pill{border:1px solid var(--line);background:var(--panel);padding:18px}
-.pill .big{font-family:'Chakra Petch';font-weight:700;font-size:22px;color:var(--crimson-2)}
-.pill .l{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
-/* token bars */
-.bar-row{margin:12px 0}
-.bar-row .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
-.bar-row .top b{font-family:'Chakra Petch'}
-.bar-row .top .pct{color:var(--crimson-2);font-family:'Chakra Petch'}
-.bar{height:9px;background:var(--void-2);border:1px solid var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--crimson),var(--crimson-2))}
-/* roadmap */
-.road{margin-top:16px}
-.road-item{display:grid;grid-template-columns:90px 1fr;gap:16px;border:1px solid var(--line);background:var(--panel);padding:16px 18px;margin-bottom:10px;align-items:center}
-.road-item .yr{font-family:'Chakra Petch';font-weight:700;font-size:22px;color:var(--crimson-2)}
-.road-item p{color:var(--ink-2);font-size:14px}
-.steps-num{counter-reset:s;margin-top:6px}
-.snum{counter-increment:s;position:relative;padding:9px 0 9px 40px;color:var(--ink-2);font-size:14.5px}
-.snum::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:8px;font-family:'Chakra Petch';font-size:13px;color:var(--crimson-2)}
-.legal{border:1px solid var(--line-2);background:var(--panel-2);padding:22px;margin-top:16px}
-.legal h4{font-family:'Chakra Petch';font-size:14px;margin:16px 0 6px;color:#fff}
-.legal h4:first-child{margin-top:0}
-.legal p{color:var(--ink-2);font-size:13.5px;margin-bottom:8px}
-.note{border:1px solid var(--line-2);background:var(--panel-2);padding:14px 16px;margin-top:16px;font-size:13px;color:var(--ink-2);display:flex;gap:11px;align-items:flex-start}
-.note .diamond{margin-top:5px}
-.footer{text-align:center;color:var(--ink-3);font-size:12.5px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
-@media(max-width:680px){.topnav{display:none}.topbar .btn,.topbar button.btn,.topbar a.btn{display:none}.topbar{padding:0 16px}.hero{padding:30px 20px}.hero h1{font-size:27px}.stats{grid-template-columns:1fr}.grid2,.pill-grid{grid-template-columns:1fr}.road-item{grid-template-columns:64px 1fr}.hero .actions{gap:8px}.hero .actions .btn{width:100%;justify-content:center}.wrap{padding:30px 18px 70px}.sec h2{font-size:23px}}
-/* print -> clean light PDF */
-@media print{
-  .bg,.grid,.topbar,.no-print{display:none!important}
-  body{background:#fff;color:#111}
-  .wrap{max-width:100%;padding:0}
-  .hero{background:#fff;border:1px solid #ddd}
-  .hero h1,.sec h2,.block h3,.card h4,.stat .n{color:#111}
-  .hero p,.sec .lead,.block p,.card p,.li,.bar-row .top,.road-item p,.legal p,.snum{color:#333}
-  .block,.card,.pill,.stat,.road-item,.legal,.note{border:1px solid #ddd;background:#fafafa;break-inside:avoid}
-  .sec{break-inside:avoid-page}
-  a{color:#b00d2e}
-  .eyebrow,.tag2,.num{color:#b00d2e!important}
-}
-
-/* vesting table */
-.tw{overflow-x:auto}
-table.vt{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
-.vt th{text-align:left;font-family:'Chakra Petch';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:9px 10px;border-bottom:1px solid var(--line-2)}
-.vt td{padding:10px;border-bottom:1px solid var(--line);color:var(--ink-2)}
-.vt td:first-child{color:var(--ink)}
-.vt .r{text-align:right;font-family:'Chakra Petch'}
-.vt tr.tot td{color:#fff;font-weight:600;border-bottom:none}
-@media print{.vt td,.vt td:first-child{color:#333}.vt tr.tot td{color:#111}}
-/* mobile hamburger menu */
-.hamburger{display:none;background:none;border:1px solid var(--line-2);width:42px;height:42px;border-radius:8px;cursor:pointer;flex-direction:column;gap:4px;align-items:center;justify-content:center;flex:none}
-.hamburger span{width:18px;height:2px;background:var(--ink);transition:.3s;display:block}
-.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.hamburger.open span:nth-child(2){opacity:0}
-.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.mobile-menu{position:fixed;top:66px;left:0;right:0;background:rgba(8,5,18,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:10px 22px 18px;display:none;flex-direction:column;z-index:39}
-.mobile-menu.open{display:flex}
-.mobile-menu a{padding:14px 4px;color:var(--ink);font-family:'Chakra Petch';font-weight:500;font-size:16px;border-bottom:1px solid var(--line)}
-.mobile-menu a:last-child{border-bottom:none}
-.mobile-menu a:hover{color:var(--crimson-2)}
-@media(max-width:680px){.hamburger{display:flex}}
-@media(min-width:681px){.mobile-menu{display:none!important}}
+:root { color-scheme: light; }
+body { max-width: 900px; margin: 40px auto; padding: 0 24px; font: 16px/1.65 Arial, Helvetica, sans-serif; color: #24313b; }
+h1, h2 { color: #12304a; line-height: 1.25; }
+h1 { margin-top: 2em; border-bottom: 1px solid #d9e2e8; padding-bottom: .35em; }
+h2 { color: #1c6680; margin-top: 1.6em; }
+p { margin: .6em 0 1em; }
+ul, ol { padding-left: 1.5em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0 1.5em; font-size: .94em; }
+th { background: #12304a; color: white; text-align: left; }
+th, td { border: 1px solid #b7c5ce; padding: 9px; vertical-align: top; }
+tr:nth-child(even) td { background: #eef3f6; }
+.cover { text-align: center; padding: 12vh 0 8vh; }
+.cover h1 { border: 0; font-size: 2.5em; margin: 0; }
+.cover h2 { font-size: 1.2em; }
+.small { color: #687783; font-size: .9em; }
+@media print { body { margin: 0; max-width: none; } h1, h2 { break-after: avoid; } table { break-inside: avoid; } }
 </style>
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LTFRSCD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-<div class="bg"></div><div class="grid"></div>
+<section class="cover">
+<h1>OPENHELIX</h1>
+<h2>PHELIX TOKEN &amp; PLATFORM</h2>
+<h2>EXPANDED STANDARD WHITEPAPER</h2>
+<p>One operating layer for launching and growing Web3 ecosystems</p>
+<p class="small">Project base stated in supplied materials: Singapore<br>Standard project information document — not a MiCA whitepaper</p>
+</section>
 
-<div class="topbar">
-  <a href="index.html" class="brand"><img src="data:image/png;base64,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" alt=""/>Open<b>Helix</b><span class="tag">Whitepaper</span></a>
-  <nav class="topnav"><a href="index.html">Home</a><a href="studio.html">Studio</a><a href="docs.html">Docs</a><a href="tokenomics.html">Tokenomics</a><a href="trust.html">Trust</a></nav>
-  <a class="btn btn-primary bevel-sm no-print" href="OpenHelix-Pitch-Deck.pptx" download>Download Pitch Deck ↓</a>
-  <button class="btn btn-ghost bevel-sm no-print" onclick="window.print()">Whitepaper PDF ↓</button>
-  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-</div>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a>
-  <a href="studio.html">Studio</a>
-  <a href="guide.html">Guide</a>
-  <a href="docs.html">Docs</a>
-  <a href="whitepaper.html">Whitepaper</a>
-  <a href="tokenomics.html">Tokenomics</a>
-  <a href="trust.html">Trust</a>
-  <a href="liquidity.html">Liquidity</a>
-</div>
-
-
-<div class="wrap">
-  <!-- HERO -->
-  <section class="hero">
-    <span class="eyebrow">OpenHelix Comprehensive Whitepaper</span>
-    <h1>One operating layer for launching and growing Web3 ecosystems.</h1>
-    <p>OpenHelix is a modular launch and growth platform for founders, DAOs, startups, and ecosystem teams — unifying token deployment, governance coordination, treasury oversight, and analytics across Solana and BNB Chain.</p>
-    <div class="actions no-print">
-      <a class="btn btn-primary bevel-sm" href="OpenHelix-Pitch-Deck.pptx" download>Download Pitch Deck ↓</a>
-      <button class="btn btn-ghost bevel-sm" onclick="window.print()">Whitepaper (PDF) ↓</button>
-      <a class="btn btn-ghost bevel-sm" href="PHELIX-Tokenomics.xlsx" download>Tokenomics (Excel) ↓</a>
-      <a href="#roadmap" class="btn btn-ghost bevel-sm">View roadmap</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="n">1B</div><div class="l">PHELIX Total Supply</div></div>
-      <div class="stat"><div class="n">$50M</div><div class="l">Initial FDV · $5M raised</div></div>
-      <div class="stat"><div class="n">2030</div><div class="l">Expansion Horizon</div></div>
-    </div>
-  </section>
-
-  <!-- 01 EXECUTIVE -->
-  <section class="sec" id="executive">
-    <div class="num">01 / Executive</div>
-    <h2>A modular Web3 launch and growth platform.</h2>
-    <p class="lead">OpenHelix keeps the discipline of a formal whitepaper while presenting the project as a polished digital platform — structured, auditable, and governance-first.</p>
-    <div class="block">
-      <span class="tag2">Executive Summary</span>
-      <p>OpenHelix is built to help founders, DAOs, startups, and ecosystem teams deploy tokens, coordinate governance, manage treasuries, and measure performance in one place. Instead of forcing teams to stitch together fragmented systems, OpenHelix brings token deployment, proposal workflows, treasury controls, and analytics into a unified operating layer.</p>
-    </div>
-    <div class="block">
-      <span class="tag2">Problem Statement</span>
-      <h3>Fragmented tooling slows projects and erodes trust.</h3>
-      <div class="li"><span class="diamond"></span><div>Token creation, liquidity, governance, treasury, and reporting are usually split across multiple products.</div></div>
-      <div class="li"><span class="diamond"></span><div>Disconnected systems increase operational risk and make execution harder to audit.</div></div>
-      <div class="li"><span class="diamond"></span><div>OpenHelix organizes launch and growth into a structured, coherent framework.</div></div>
-    </div>
-    <div class="pill-grid">
-      <div class="pill"><div class="big">Unified</div><div class="l">Launch Operations</div></div>
-      <div class="pill"><div class="big">Governance-first</div><div class="l">Decision Model</div></div>
-      <div class="pill"><div class="big">Auditable</div><div class="l">Treasury Visibility</div></div>
-      <div class="pill"><div class="big">Modular</div><div class="l">Scalable Architecture</div></div>
-    </div>
-  </section>
-
-  <!-- 02 OPPORTUNITY -->
-  <section class="sec" id="opportunity">
-    <div class="num">02 / Opportunity</div>
-    <h2>Launch infrastructure demand rises with every tokenized community.</h2>
-    <p class="lead">OpenHelix targets teams that need launch infrastructure, operating controls, and visibility without building everything from scratch — simplifying launch while preserving governance discipline, security, and transparency.</p>
-    <div class="grid2">
-      <div class="card"><h4>Founders &amp; startups</h4><p>Fast launch execution without recruiting contract engineers for every step of the lifecycle.</p></div>
-      <div class="card"><h4>DAOs &amp; communities</h4><p>Transparent proposal workflows, treasury oversight, and public accountability mechanisms.</p></div>
-      <div class="card"><h4>Ecosystem teams</h4><p>One operating layer to coordinate growth, grants, governance, analytics, and treasury reporting.</p></div>
-    </div>
-  </section>
-
-  <!-- 03 ARCHITECTURE -->
-  <section class="sec" id="architecture">
-    <div class="num">03 / Architecture</div>
-    <h2>Four hubs, one coherent operating system.</h2>
-    <p class="lead">Users connect through the OpenHelix Portal, which routes activity into specialized modules that preserve clarity, operational control, and future scalability.</p>
-    <div class="block"><span class="tag2">Portal Layer</span><h3>OpenHelix Portal</h3><p>The primary operating surface where teams access deployment, governance, treasury, and analytics workflows.</p></div>
-    <div class="grid2">
-      <div class="card"><div class="role">Module 01</div><h4>Token Studio</h4><p>Digital asset deployment, supply setup, token configuration, and launch preparation.</p></div>
-      <div class="card"><div class="role">Module 02</div><h4>Governance Hub</h4><p>Proposal management, voting, discussion flows, and structured decision-making.</p></div>
-      <div class="card"><div class="role">Module 03</div><h4>Treasury Hub</h4><p>Oversight, controlled allocation, reserve tracking, and reporting for accountability and sustainability.</p></div>
-      <div class="card"><div class="role">Module 04</div><h4>Analytics Hub</h4><p>Ecosystem intelligence, operational performance visibility, and long-range decision support.</p></div>
-    </div>
-  </section>
-
-  <!-- 04 TOKENOMICS -->
-  <section class="sec" id="tokenomics">
-    <div class="num">04 / Tokenomics</div>
-    <h2>PHELIX: 1B fixed supply, $50M FDV, 12% at launch, fully released over 4 years.</h2>
-    <p class="lead">PHELIX is the native token for governance participation, ecosystem incentives, premium access, treasury coordination, and community programs. Total supply is fixed at <b>1,000,000,000 PHELIX</b> on BNB Chain, at an initial fully diluted valuation (FDV) of <b>$50M</b> — a listing price of <b>$0.05 per token</b>. Only <b>12% (120,000,000 PHELIX)</b> circulates at the Token Generation Event (TGE), an initial market cap of <b>$6M</b>; the rest unlocks monthly over 48 months on published vesting schedules. There is no public sale.<br><span style="font-size:12.5px;color:var(--ink-3)">Contract address will be published at TGE.</span></p>
-    <div class="stats" style="margin-top:6px">
-      <div class="stat"><div class="n">1B</div><div class="l">Total supply (fixed)</div></div>
-      <div class="stat"><div class="n">120M</div><div class="l">Circulating at TGE · 12%</div></div>
-      <div class="stat"><div class="n">$50M</div><div class="l">Initial FDV · $0.05 / token</div></div>
-    </div>
-    <div class="block">
-      <span class="tag2">Strategic round</span>
-      <h3>$5M raised at $0.025 per PHELIX.</h3>
-      <p>OpenHelix raised <b>$5,000,000</b> in its strategic / private round at <b>$0.025 per PHELIX</b> — <b>200,000,000 PHELIX (20% of supply)</b>, half the $0.05 listing price. Investor tokens unlock 5% at TGE, then nothing for 6 months, then monthly over 18 months (fully vested at month 24).</p>
-    </div>
-    <div class="block">
-      <span class="tag2">Allocation</span>
-      <div class="bar-row"><div class="top"><b>Ecosystem Growth <span style="color:var(--ink-3);font-weight:400;font-size:12px">· 220M · $11M</span></b><span class="pct">22%</span></div><div class="bar"><i style="width:100.0%;background:#e6103a"></i></div></div>
-      <div class="bar-row"><div class="top"><b>Community &amp; Rewards <span style="color:var(--ink-3);font-weight:400;font-size:12px">· 180M · $9M</span></b><span class="pct">18%</span></div><div class="bar"><i style="width:81.8%;background:#ff4d73"></i></div></div>
-      <div class="bar-row"><div class="top"><b>Team &amp; Advisors <span style="color:var(--ink-3);font-weight:400;font-size:12px">· 140M · $7M</span></b><span class="pct">14%</span></div><div class="bar"><i style="width:63.6%;background:#b30d2f"></i></div></div>
-      <div class="bar-row"><div class="top"><b>Treasury Reserve <span style="color:var(--ink-3);font-weight:400;font-size:12px">· 110M · $5.5M</span></b><span class="pct">11%</span></div><div class="bar"><i style="width:50.0%;background:#7b2bff"></i></div></div>
-      <div class="bar-row"><div class="top"><b>Strategic / Private Sale <span style="color:var(--ink-3);font-weight:400;font-size:12px">· 200M · $10M</span></b><span class="pct">20%</span></div><div class="bar"><i style="width:90.9%;background:#a066ff"></i></div></div>
-      <div class="bar-row"><div class="top"><b>Liquidity Provision <span style="color:var(--ink-3);font-weight:400;font-size:12px">· 90M · $4.5M</span></b><span class="pct">9%</span></div><div class="bar"><i style="width:40.9%;background:#3aa0ff"></i></div></div>
-      <div class="bar-row"><div class="top"><b>Marketing &amp; Partnerships <span style="color:var(--ink-3);font-weight:400;font-size:12px">· 60M · $3M</span></b><span class="pct">6%</span></div><div class="bar"><i style="width:27.3%;background:#ff8aa3"></i></div></div>
-    </div>
-    <div class="block">
-      <span class="tag2">Vesting schedule</span>
-      <div class="tw"><table class="vt">
-        <thead><tr><th>Allocation</th><th class="r">Tokens</th><th class="r">TGE</th><th class="r">At TGE</th><th>Release after TGE</th></tr></thead>
-        <tbody>
-          <tr><td>Ecosystem Growth</td><td class="r">220M</td><td class="r">8%</td><td class="r">17.6M</td><td>3-month cliff, then 45 months linear</td></tr>
-          <tr><td>Community &amp; Rewards</td><td class="r">180M</td><td class="r">8%</td><td class="r">14.4M</td><td>48 months linear</td></tr>
-          <tr><td>Team &amp; Advisors</td><td class="r">140M</td><td class="r">0%</td><td class="r">—</td><td>12-month cliff, then 36 months linear</td></tr>
-          <tr><td>Treasury Reserve</td><td class="r">110M</td><td class="r">0%</td><td class="r">—</td><td>6-month cliff, then 42 months linear</td></tr>
-          <tr><td>Strategic / Private Sale</td><td class="r">200M</td><td class="r">5%</td><td class="r">10M</td><td>6-month cliff, then 18 months linear</td></tr>
-          <tr><td>Liquidity Provision</td><td class="r">90M</td><td class="r">80%</td><td class="r">72M</td><td>Seeds DEX pools at TGE (LP locked); remaining 18M added over 6 months</td></tr>
-          <tr><td>Marketing &amp; Partnerships</td><td class="r">60M</td><td class="r">10%</td><td class="r">6M</td><td>24 months linear</td></tr>
-          <tr class="tot"><td>Total</td><td class="r">1B</td><td class="r">12%</td><td class="r">120M</td><td>Fully unlocked by month 48</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-    <div class="block">
-      <span class="tag2">Circulating supply · market cap at $0.05</span>
-      <div class="road" style="margin-top:4px">
-        <div class="road-item"><div class="yr">TGE</div><p><b>120M · 12.0% · $6M mcap</b> — DEX liquidity (72M, LP locked) plus initial ecosystem, community, strategic and marketing budgets.</p></div>
-        <div class="road-item"><div class="yr">Year 1</div><p><b>325.9M · 32.6% · $16.3M mcap</b> — liquidity fully deployed by month 6; strategic and treasury unlocks begin at month 7.</p></div>
-        <div class="road-item"><div class="yr">Year 2</div><p><b>653.1M · 65.3% · $32.65M mcap</b> — team unlocks start at month 13; strategic round and marketing fully released by month 24.</p></div>
-        <div class="road-item"><div class="yr">Year 3</div><p><b>826.5M · 82.7% · $41.33M mcap</b> — steady monthly emission from ecosystem, community, team and treasury.</p></div>
-        <div class="road-item"><div class="yr">Year 4</div><p><b>1B · 100% · $50M</b> — every allocation fully vested at month 48. No further minting.</p></div>
-      </div>
-    </div>
-    <div class="note"><span class="diamond"></span><div>Team tokens receive nothing for the first 12 months, so contributors are paid in step with delivery. The full month-by-month schedule is on the <a href="tokenomics.html">tokenomics page</a> and in the <a href="PHELIX-Tokenomics.xlsx" download>tokenomics workbook</a>. Dollar values use the $0.05 listing price for planning; market prices will differ. Subject to legal review.</div></div>
-  </section>
-
-  <!-- 05 GOVERNANCE -->
-  <section class="sec" id="governance">
-    <div class="num">05 / Governance</div>
-    <h2>Documented decision-making with public disclosure and treasury review.</h2>
-    <p class="lead">OpenHelix adopts a governance-first model where community members can submit proposals, discuss initiatives, vote, and review treasury decisions. Major actions — grants, partnerships, treasury usage, material upgrades — should follow transparent, auditable procedures.</p>
-    <div class="grid2">
-      <div class="card"><h4>Proposal review</h4><p>Every major initiative should pass through a documented intake and review framework before voting.</p></div>
-      <div class="card"><h4>Voting rules</h4><p>Decision thresholds and participation rules should be explicit, reviewable, and consistently applied.</p></div>
-      <div class="card"><h4>Outcome disclosure</h4><p>Results, treasury movements, and implemented decisions should be published for community verification.</p></div>
-    </div>
-  </section>
-
-  <!-- 06 TREASURY -->
-  <section class="sec" id="treasury">
-    <div class="num">06 / Treasury</div>
-    <h2>A treasury framework built for sustainability, not short-term optics.</h2>
-    <p class="lead">The treasury is the long-term funding engine for audits, grants, infrastructure, research, partnerships, and ecosystem growth. Revenue should route into a controlled pool, allocation should face governance review, and reporting should disclose usage and remaining reserves.</p>
-    <div class="block">
-      <h3>Operating principles</h3>
-      <div class="steps-num">
-        <div class="snum">Capital preservation over unsupervised spending.</div>
-        <div class="snum">Allocations tied to measurable ecosystem outcomes.</div>
-        <div class="snum">Governance review before material distribution.</div>
-      </div>
-    </div>
-    <div class="block"><h3>Reporting standard</h3><p>Transparent reporting should cover treasury inflows, approvals, use of funds, reserve balances, and the measurable impact of funded initiatives.</p></div>
-  </section>
-
-  <!-- 07 SAFEGUARDS -->
-  <section class="sec" id="safeguards">
-    <div class="num">07 / Safeguards</div>
-    <h2>Security and privacy are operating requirements, not marketing claims.</h2>
-    <p class="lead">OpenHelix is intended to use non-custodial architecture where possible, maintain smart contract review and testing, define incident response procedures, minimize data collection, and prefer cryptographic verification where practical.</p>
-    <div class="grid2">
-      <div class="card"><h4>Security framework</h4><p>Non-custodial user control, contract review, testing discipline, monitoring, and incident response readiness.</p></div>
-      <div class="card"><h4>Privacy policy</h4><p>Privacy-by-design, limited data collection, narrow processing purposes, and clear explanations of use and protection.</p></div>
-    </div>
-  </section>
-
-  <!-- 08 POSITIONING -->
-  <section class="sec" id="positioning">
-    <div class="num">08 / Positioning</div>
-    <h2>Workflow coherence is the differentiator.</h2>
-    <p class="lead">Compared with tools such as TrustSwap, Team Finance, and UNCX, OpenHelix differentiates by combining token deployment, governance, treasury oversight, analytics, and ecosystem growth tooling within one framework.</p>
-    <div class="block"><h3>Integrated advantage</h3><p>The edge is not feature count alone. It is the reduction of handoffs between disconnected systems, the preservation of operational context, and the creation of a more auditable end-to-end experience for founders and communities.</p></div>
-  </section>
-
-  <!-- 09 ROADMAP -->
-  <section class="sec" id="roadmap">
-    <div class="num">09 / Roadmap</div>
-    <h2>2026 to 2030, tied to measurable deliverables.</h2>
-    <p class="lead">Each phase should be evaluated against concrete execution milestones rather than aspirational slogans.</p>
-    <div class="road">
-      <div class="road-item"><div class="yr">2026</div><p>Core platform launch, Token Studio, onboarding systems, and governance foundations.</p></div>
-      <div class="road-item"><div class="yr">2027</div><p>Liquidity tools, developer resources, and multi-chain expansion.</p></div>
-      <div class="road-item"><div class="yr">2028</div><p>Fundraising infrastructure, grants program, and governance maturity.</p></div>
-      <div class="road-item"><div class="yr">2029</div><p>Enterprise integrations, advanced analytics, and strategic partnerships.</p></div>
-      <div class="road-item"><div class="yr">2030</div><p>Global ecosystem expansion, AI-assisted insights, and cross-chain governance.</p></div>
-    </div>
-  </section>
-
-  <!-- 10 LEADERSHIP -->
-  <section class="sec" id="leadership">
-    <div class="num">10 / Leadership</div>
-    <h2>Accountability anchored in named execution ownership.</h2>
-    <p class="lead">The leadership team is accountable for execution, transparency, and product delivery across strategy, technology, operations, and growth.</p>
-    <div class="grid2">
-      <div class="card"><h4>Michael Reed</h4><div class="role">Co-Founder &amp; Chief Executive Officer</div><p>Leads vision, partnerships, operations and execution.</p></div>
-      <div class="card"><h4>Sophia Bennett</h4><div class="role">Chief Technology Officer</div><p>Oversees architecture, infrastructure, and security.</p></div>
-      <div class="card"><h4>Cupstid Murry</h4><div class="role">Co-Founder</div><p>Leads strategy, ecosystem expansion, and growth.</p></div>
-    </div>
-  </section>
-
-  <!-- LEGAL & COMPLIANCE -->
-  <section class="sec" id="legal">
-    <div class="num">11 / Legal &amp; Compliance</div>
-    <h2>Built for responsible participation.</h2>
-    <p class="lead">Compliance is jurisdiction-specific and evolving. Users remain responsible for understanding local obligations, while the platform commits to transparent practices, responsible participation, and policies that protect platform integrity and ecosystem participants.</p>
-  </section>
-
-  <!-- TERMS & CONDITIONS -->
-  <section class="sec" id="terms">
-    <div class="num">12 / Terms &amp; Conditions</div>
-    <h2>Terms &amp; Conditions.</h2>
-    <p class="lead">Last updated: 2026. These terms govern use of the OpenHelix platform, website, and related tools (the "Services"). By accessing or using the Services, you agree to these terms.</p>
-    <div class="legal">
-      <h4>1. Acceptance of terms</h4>
-      <p>By accessing the Services you confirm you have read, understood, and agree to be bound by these Terms. If you do not agree, do not use the Services.</p>
-
-      <h4>2. Eligibility</h4>
-      <p>You must be of legal age and legally permitted to use blockchain-based tools in your jurisdiction. You are responsible for ensuring your use complies with all applicable local laws, including securities, tax, and financial-promotion rules.</p>
-
-      <h4>3. No financial advice</h4>
-      <p>Nothing on the platform constitutes financial, investment, legal, or tax advice. OpenHelix does not guarantee any financial return, token appreciation, liquidity, or project success. You participate at your own risk.</p>
-
-      <h4>4. Non-custodial &amp; user responsibility</h4>
-      <p>OpenHelix is designed to be non-custodial where possible. You are solely responsible for your wallet, private keys, seed phrases, and the transactions you sign. OpenHelix cannot reverse, recover, or refund on-chain transactions.</p>
-
-      <h4>5. Platform fees</h4>
-      <p>Certain actions may incur a platform fee, disclosed at the time of use and charged in cryptocurrency in addition to network gas. Fees are non-refundable once a transaction is broadcast.</p>
-
-      <h4>6. Third-party services</h4>
-      <p>The Services may route to or integrate third-party protocols (e.g. decentralized exchanges, explorers, wallets). OpenHelix does not control and is not responsible for third-party services, and their use is subject to their own terms.</p>
-
-      <h4>7. Risk disclosure</h4>
-      <p>Digital assets are volatile and experimental. Smart contracts may contain vulnerabilities. You may lose some or all value. Unaudited or testnet features are provided for evaluation only and should not be relied upon with real funds until audited.</p>
-
-      <h4>8. Token disclaimer</h4>
-      <p>PHELIX, where referenced, is intended for platform participation, governance, and ecosystem utility. It is not offered as an investment or a promise of profit. Availability and utility depend on development progress and applicable regulation.</p>
-
-      <h4>9. Prohibited use</h4>
-      <p>You agree not to use the Services for unlawful activity, including fraud, money laundering, sanctions evasion, market manipulation, or any activity that violates applicable law.</p>
-
-      <h4>10. "As-is" basis &amp; limitation of liability</h4>
-      <p>The Services are provided "as is" and "as available," without warranties of any kind. To the maximum extent permitted by law, OpenHelix and its contributors are not liable for any direct, indirect, incidental, or consequential damages arising from use of the Services.</p>
-
-      <h4>11. Changes</h4>
-      <p>These Terms and the Services may be updated at any time. Continued use after changes constitutes acceptance of the updated Terms.</p>
-
-      <h4>12. Governing principles</h4>
-      <p>These Terms should be interpreted under applicable law for your jurisdiction. Where required, disputes should follow the procedures set by competent authorities. This document is a template and should be reviewed by qualified legal counsel before relying on it.</p>
-    </div>
-    <div class="note no-print"><span class="diamond"></span><div>This whitepaper and Terms are a working standard, not legal advice. Before any public token sale or fundraising, have a qualified crypto/securities lawyer in your jurisdiction review them.</div></div>
-  </section>
-
-  <!-- PRIVACY POLICY -->
-  <section class="sec" id="privacy">
-    <div class="num">13 / Privacy Policy</div>
-    <h2>Privacy Policy.</h2>
-    <p class="lead">Last updated: 2026. OpenHelix is built privacy-by-design: we aim to collect as little personal data as possible and to be transparent about what is processed and why.</p>
-    <div class="legal">
-      <h4>1. Our approach</h4>
-      <p>OpenHelix is a primarily non-custodial, on-chain toolset. Most actions happen directly between your wallet and public blockchains — we don't require accounts, names, or identity documents to use the core tools.</p>
-
-      <h4>2. What we process</h4>
-      <p>Public blockchain data: wallet addresses and transactions you sign are recorded on public blockchains by design and are not private to OpenHelix. Technical data: like most websites, our hosting may process basic technical information (e.g. IP address, browser type, timestamps) to deliver and secure the site. Optional data: if you choose to contact us or sign up for updates, we process the details you provide (e.g. email).</p>
-
-      <h4>3. What we don't do</h4>
-      <p>We do not take custody of your funds, ask for your seed phrase or private keys, or sell your personal data. We avoid collecting sensitive personal information.</p>
-
-      <h4>4. Wallet connections</h4>
-      <p>Connecting a wallet shares your public address with the site so it can prepare transactions for you to approve. You always confirm transactions in your own wallet; the site cannot move funds on its own.</p>
-
-      <h4>5. Third-party services</h4>
-      <p>The platform may rely on third parties such as hosting providers, block explorers, price data sources, RPC endpoints, and decentralized exchanges. These parties process data under their own privacy policies, which we encourage you to review.</p>
-
-      <h4>6. Cookies &amp; analytics</h4>
-      <p>We use Google Tag Manager and Google Analytics to understand how the site is used: pages visited, approximate location (country/city), device and browser type, and product actions such as connecting a wallet, creating a token, verifying a contract or opening a DEX to add liquidity. We do not send wallet addresses, private keys or personal identity information to these tools. Google may set cookies to measure visits; you can block them in your browser settings or with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>. Google processes this data under its own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
-
-      <h4>7. Your rights</h4>
-      <p>Depending on your jurisdiction (for example under the EU GDPR), you may have rights to access, correct, or delete personal data we hold about you, and to object to certain processing. To exercise these, contact us through the project's official channels. Note that data already published on public blockchains cannot be altered or deleted by OpenHelix.</p>
-
-      <h4>8. Data retention</h4>
-      <p>We retain optional data you provide (such as an email) only as long as needed for the purpose it was given, or as required by law.</p>
-
-      <h4>9. Children</h4>
-      <p>The Services are not directed to anyone below the legal age required to use blockchain tools in their jurisdiction.</p>
-
-      <h4>10. Changes</h4>
-      <p>This Privacy Policy may be updated as the platform evolves. Material changes will be reflected here with an updated date.</p>
-
-      <h4>11. Contact</h4>
-      <p>For privacy questions, reach us through OpenHelix's official channels (X and Telegram linked from the homepage).</p>
-    </div>
-    <div class="note no-print"><span class="diamond"></span><div>This Privacy Policy is a template reflecting privacy-by-design intent. Have it reviewed by qualified counsel for your specific data practices and jurisdiction (e.g. GDPR compliance) before relying on it.</div></div>
-  </section>
-
-  <div class="footer">© 2026 OpenHelix · Live on BNB Chain + 6 EVM networks · Solana in progress · <a href="index.html">openhelix</a></div>
-</div>
-
-<script>
-(function(){
-  var h=document.getElementById('hamburger'),m=document.getElementById('mobileMenu');
-  if(h&&m){h.addEventListener('click',function(){h.classList.toggle('open');m.classList.toggle('open');});
-  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');m.classList.remove('open');});});}
-})();
-</script>
-</body>
-</html>
+<p>Document purpose and reading guide</p>
+<p>1. Executive summary</p>
+<p>2. Abstract</p>
+<p>3. Vision, mission and operating principles</p>
+<p>4. Problems OpenHelix is designed to solve</p>
+<p>5. Target users and use cases</p>
+<p>6. Platform architecture</p>
+<p>7. PHELIX token overview and utility</p>
+<p>8. Tokenomics and supply framework</p>
+<p>9. Vesting and 48-month unlock schedule</p>
+<p>10. Governance model</p>
+<p>11. Treasury model</p>
+<p>12. Security, risk management and privacy</p>
+<p>13. Roadmap: 2026–2030</p>
+<p>14. Risks and important considerations</p>
+<p>15. Disclaimers and use of this document</p>
+<p>16. Project information and contact references</p>
+<p>Appendix A — Tokenomics quick reference</p>
+<p>Appendix B — Status distinctions</p>
+<p>Appendix C — Glossary</p>
+<h1>Document purpose and reading guide</h1>
+<p>This expanded standard whitepaper describes OpenHelix, its platform concept, the problems it is designed to address, its product architecture, and the intended role and distribution of the PHELIX token. It is a project information document, not a MiCA whitepaper, securities prospectus, offer document, or guarantee of future performance.</p>
+<p>The document is based on the OpenHelix project whitepaper, investor presentation, and PHELIX tokenomics materials supplied for preparation. Where those materials identify a feature as live, it is described as live. Where they identify a feature as planned or place it on a future roadmap, it is described as planned. Explanatory passages clarify the intended purpose and possible workflow; they do not represent a claim that every described capability has already been released.</p>
+<p>OpenHelix is stated in the project materials to be based in Singapore. This statement does not, by itself, identify a legal entity, registered office, licence, regulatory status, or place of incorporation. Those particulars should be added only after documentary verification.</p>
+<h1>1. Executive summary</h1>
+<p>OpenHelix describes itself as the Web3 launch operating system: a modular platform intended to help founders, startups, decentralised autonomous organisations (DAOs), communities, and ecosystem teams launch and operate blockchain-based projects through a more coherent set of tools.</p>
+<p>A project launch is not a single technical event. It can involve token design, contract deployment, liquidity preparation, community coordination, governance, treasury management, reporting, and ongoing ecosystem development. These activities are frequently handled through separate products and service providers. The result can be duplicated work, inconsistent information, operational hand-offs, and limited visibility for contributors and communities.</p>
+<p>OpenHelix aims to bring these activities into one operating environment. Its architecture is organised around an OpenHelix Portal and four product modules: Token Studio, Governance Hub, Treasury Hub, and Analytics Hub. The supplied investor deck identifies Token Studio as live, with no-code token creation on seven EVM mainnets, token management, guided liquidity, and one-file explorer verification. Governance Hub, Treasury Hub, and Analytics Hub are identified as planned modules.</p>
+<p>PHELIX is the platform&#x27;s stated native token. The supplied materials specify a fixed maximum supply of 1,000,000,000 PHELIX on BNB Chain as a BEP-20 token. The described token utility includes governance participation, ecosystem incentives, premium access, treasury coordination, and community programmes. The tokenomics materials allocate the total supply across seven categories and describe a staged release schedule over 48 months.</p>
+<p>The project materials present a 2026–2030 development horizon, progressing from core platform delivery and onboarding, to liquidity tools and multi-chain expansion, fundraising and grants infrastructure, enterprise integrations and analytics, and broader ecosystem expansion with AI-assisted insights and cross-chain governance.</p>
+<p>The central proposition is workflow coherence: reducing the number of disconnected systems a project must coordinate, while improving the visibility of launch and growth activities. The long-term value of this proposition depends on product execution, security, adoption, integrations, governance quality, and the ability to maintain trust.</p>
+<h1>2. Abstract</h1>
+<p>OpenHelix is a modular Web3 launch and growth platform designed to support the operational lifecycle of blockchain projects. It brings together token deployment, governance coordination, treasury oversight, and ecosystem analytics under a shared portal. Its intended users include founders and startups seeking a more accessible launch process, DAOs and communities seeking structured participation and accountability, and ecosystem teams coordinating grants, partnerships, growth programmes, and reporting.</p>
+<p>The platform&#x27;s initial operational foundation is Token Studio. According to the supplied pitch deck, Token Studio is live and supports no-code token creation on seven EVM mainnets, token management, guided liquidity, and one-file explorer verification. The wider platform is designed to extend beyond token creation. Governance Hub is intended to organise proposals, discussion, voting, and recorded decisions. Treasury Hub is intended to support oversight, controlled allocation, reserve tracking, and reporting. Analytics Hub is intended to provide ecosystem intelligence, performance visibility, and decision support. These three modules are identified as planned in the supplied deck.</p>
+<p>PHELIX is presented as the native utility and ecosystem token. The tokenomics materials specify 1 billion total tokens, with 120 million (12%) at the Token Generation Event (TGE), and staged releases through month 48. The stated planning/listing reference price is USD 0.05 per token, corresponding to a notional fully diluted valuation of USD 50 million. These are planning assumptions from the supplied materials, not a promise of market price, liquidity, or valuation.</p>
+<p>OpenHelix&#x27;s development philosophy is based on modularity, user-controlled transactions where possible, documented decision-making, measurable use of treasury resources, and transparency. The platform&#x27;s future scope is ambitious, and delivery will depend on engineering, audits and testing, integrations, governance design, resources, and market conditions.</p>
+<h1>3. Vision, mission and operating principles</h1>
+<h2>3.1 Vision</h2>
+<p>The vision of OpenHelix is to make the launch and ongoing operation of Web3 ecosystems more organised, accessible, transparent, and scalable. Rather than treating token deployment, governance, treasury activity, and analytics as isolated tasks, OpenHelix aims to provide a connected operating layer through which teams can manage these activities with better continuity.</p>
+<h2>3.2 Mission</h2>
+<p>OpenHelix&#x27;s mission is to equip Web3 founders, communities, DAOs, and ecosystem operators with practical tools for launching digital assets and coordinating the work that follows. The mission combines accessibility—reducing the need to assemble every workflow from scratch—with operational discipline, so that project activity can be documented, reviewed, and measured.</p>
+<h2>3.3 Operating principles</h2>
+<ul><li>Unified workflows: connect related launch and operating tasks through one portal rather than forcing teams to manage every hand-off independently.</li></ul>
+<ul><li>Governance-first decisions: major initiatives should have a proposal, review, decision, and disclosure path.</li></ul>
+<ul><li>Transparency: where technically and operationally possible, publish relevant decisions, treasury movements, allocations, and outcomes for review.</li></ul>
+<ul><li>User control: preserve user control of wallets and transaction approvals in non-custodial workflows.</li></ul>
+<ul><li>Modularity: build specialised modules that can develop at different speeds while remaining part of a wider platform.</li></ul>
+<ul><li>Measured growth: assess grants, incentives, partnerships, and ecosystem programmes against stated objectives and observable outcomes.</li></ul>
+<ul><li>Security and privacy by design: minimise unnecessary data collection and treat contract review, testing, monitoring, and incident readiness as ongoing requirements.</li></ul>
+<h1>4. Problems OpenHelix is designed to solve</h1>
+<h2>4.1 Fragmented tooling and disconnected workflows</h2>
+<p>A Web3 project may use one interface to create a token, another service to prepare liquidity, separate software for proposals, spreadsheets for treasury tracking, and external dashboards for analytics. Each tool may be useful in isolation, but the team must manually connect the information and coordinate the sequence of work.</p>
+<p>This fragmentation can create repeated data entry, inconsistent records, missed steps, and delays when responsibility moves from one person or service to another. It can also make it difficult for a community member to understand how a launch decision relates to later treasury or governance activity.</p>
+<p>OpenHelix&#x27;s proposed response is a single portal that routes users into specialised modules. The aim is to preserve context across the lifecycle: token configuration can sit alongside launch preparation; proposals can be linked to decisions; treasury allocations can be reviewed; and analytics can help teams evaluate results. The benefit is intended to come from connected workflows, not simply from placing unrelated tools on one screen.</p>
+<h2>4.2 Technical barriers to token launch</h2>
+<p>Launching a token requires decisions about supply, token parameters, deployment networks, contract configuration, verification, and launch preparation. Teams without in-house smart-contract engineering resources may find these steps difficult to understand or coordinate. Relying entirely on external developers can also increase cost and create dependencies.</p>
+<p>Token Studio is designed to reduce this barrier through no-code token creation and guided workflows. The supplied deck describes token creation on seven EVM mainnets, token management, guided liquidity, and one-file explorer verification as live capabilities. These tools can make routine launch steps more accessible, but they do not remove the need for careful token design, contract review, security assessment, or independent legal and commercial advice.</p>
+<h2>4.3 Operational risk from manual hand-offs</h2>
+<p>When deployment, liquidity, governance, treasury, and reporting are handled in different systems, the project may rely on manual transfers of information and approvals. A team can lose track of which version of a token configuration was approved, whether a treasury allocation was authorised, or whether a public report reflects the latest on-chain activity.</p>
+<p>OpenHelix&#x27;s integrated architecture is intended to reduce these hand-offs and support a more consistent operational record. The intended governance and treasury workflows are particularly relevant: proposals and approvals should be documented, while treasury reporting should identify inflows, approved uses, balances, and outcomes. Integration can reduce process gaps, but it cannot eliminate human error, smart-contract risk, or third-party failures.</p>
+<h2>4.4 Limited transparency and difficulty earning trust</h2>
+<p>Communities may struggle to evaluate a project when important information is scattered across announcements, private messages, spreadsheets, block explorers, and separate dashboards. Unclear allocation decisions or limited treasury reporting can make it difficult for participants to distinguish planned activity from completed activity.</p>
+<p>OpenHelix proposes a governance-first approach in which proposals, voting rules, outcomes, and material treasury decisions are recorded and disclosed. Analytics is intended to improve performance visibility. Transparency is meaningful only when information is accurate, timely, understandable, and supported by verifiable records; a dashboard alone does not guarantee accountability.</p>
+<h2>4.5 Weak coordination between launch and long-term growth</h2>
+<p>Some launch solutions focus on deployment but provide little support for what happens after a token is created. A project must then organise community incentives, grants, partnerships, liquidity operations, governance, and performance measurement using other tools.</p>
+<p>OpenHelix is designed to cover a broader lifecycle. Token Studio addresses deployment and launch preparation, while the planned Governance Hub, Treasury Hub, and Analytics Hub are intended to support decisions, resources, and measurement after launch. The roadmap also identifies liquidity tools, developer resources, fundraising infrastructure, grants, enterprise integrations, and cross-chain governance as future areas of development.</p>
+<h2>4.6 Difficulty measuring ecosystem performance</h2>
+<p>Growth programmes can be hard to evaluate if teams do not define objectives or track outcomes. A grant programme, for example, may report the number of grants awarded without showing whether funded work shipped, attracted users, or strengthened the ecosystem. Similar problems can arise with liquidity initiatives, community campaigns, and partnerships.</p>
+<p>Analytics Hub is intended to provide ecosystem intelligence, operational performance visibility, and decision support. The project materials do not specify its final metrics, data sources, or reporting interface. Its stated purpose is to help teams move from activity reporting toward more informed evaluation of performance and long-term priorities.</p>
+<h2>4.7 Scaling without rebuilding the operating stack</h2>
+<p>As a project grows, its requirements can change. A small team may begin with token deployment and a community channel, then later require formal governance, treasury controls, grant processes, analytics, developer resources, and enterprise integrations. Replacing tools at each stage can be disruptive.</p>
+<p>OpenHelix&#x27;s modular design is intended to let teams adopt relevant capabilities as they become available. The portal acts as the shared access layer, while each hub focuses on a specific operational domain. This is an architectural objective; the extent of cross-module integration will depend on implementation and release maturity.</p>
+<h1>5. Target users and use cases</h1>
+<h2>5.1 Founders and startups</h2>
+<p>Founders may use Token Studio to configure and deploy a token, manage token settings, prepare liquidity, and complete explorer verification. As the wider platform develops, governance, treasury, and analytics workflows are intended to help a startup formalise decision-making, manage ecosystem resources, and understand progress.</p>
+<h2>5.2 DAOs and communities</h2>
+<p>DAOs and token-based communities need processes for proposing initiatives, discussing options, recording votes, and communicating outcomes. The planned Governance Hub is intended to support these workflows. Treasury oversight and analytics are intended to complement governance by making resource decisions and programme outcomes easier to review.</p>
+<h2>5.3 Ecosystem teams</h2>
+<p>Ecosystem operators may coordinate grants, partnerships, developer programmes, and community incentives across multiple projects. OpenHelix&#x27;s planned treasury and analytics capabilities are intended to help track allocations, reserve levels, reporting, and measurable results.</p>
+<h2>5.4 Developers and technical contributors</h2>
+<p>Developers may benefit from more consistent token deployment and verification workflows, and the roadmap identifies developer resources as a future area. The supplied materials do not yet specify an API catalogue, SDK, or detailed developer documentation, so these should be treated as roadmap objectives rather than current functionality.</p>
+<h1>6. Platform architecture</h1>
+<p>OpenHelix is organised as a portal layer with four specialised hubs. The Portal is the primary operating surface. It is intended to give users a consistent entry point and route them into the module relevant to the task. The four modules divide the platform into deployment, governance, treasury, and analytics responsibilities.</p>
+<h2>6.1 OpenHelix Portal</h2>
+<p>The Portal is the front door to the platform. Its purpose is to present a unified experience for teams that may need to move between token launch preparation, governance processes, treasury oversight, and analytics. A shared portal can make navigation and access more coherent, while specialised modules can maintain their own workflows and data requirements.</p>
+<p>The supplied materials describe the Portal as the primary operating surface but do not publish a detailed technical stack, identity model, permission architecture, database design, or service topology. Those implementation details should be documented separately as the platform matures.</p>
+<h2>6.2 Token Studio — live</h2>
+<p>Token Studio is the live product module identified in the supplied investor deck. It focuses on digital asset deployment, supply setup, token configuration, and launch preparation. The deck specifically lists no-code token creation on seven EVM mainnets, token management, guided liquidity, and one-file explorer verification.</p>
+<ul><li>No-code token creation: a guided interface intended to make routine token deployment more accessible to teams that do not want to write every standard deployment step manually.</li></ul>
+<ul><li>Supply and configuration: a workflow for setting token parameters and preparing the token for deployment. Users remain responsible for choosing parameters that accurately reflect their project design.</li></ul>
+<ul><li>Token management: tools for managing supported token settings and related launch operations. The precise supported functions depend on the deployed contract design and the current product release.</li></ul>
+<ul><li>Guided liquidity: a guided process intended to help users prepare liquidity-related actions. Liquidity provision involves market and smart-contract risks and does not guarantee trading depth or price stability.</li></ul>
+<ul><li>Explorer verification: the deck describes one-file explorer verification, intended to simplify the process of making contract source or verification information available through supported block explorers.</li></ul>
+<p>The supplied deck says seven EVM mainnets but does not name all seven networks. The original whitepaper also refers to BNB Chain plus six EVM networks and says Solana is in progress. Accordingly, this document does not invent a network list. Solana should be understood as a stated work-in-progress item, not a confirmed live deployment.</p>
+<h2>6.3 Governance Hub — planned</h2>
+<p>Governance Hub is planned as the module for proposal management, discussion, voting, and structured decision-making. It is intended to give communities a repeatable process for raising initiatives, reviewing them, deciding whether to proceed, and recording outcomes.</p>
+<ul><li>Proposal submission: a structured way to describe the issue, requested action, rationale, expected benefits, costs, risks, and responsible parties.</li></ul>
+<ul><li>Discussion and review: a space for participants to question assumptions, suggest changes, and assess the proposal before a decision is made.</li></ul>
+<ul><li>Voting: a mechanism for recording participant choices under published rules. The project materials say voting rules should be explicit and reviewable, but do not yet specify quorum, voting weight, delegation, proposal thresholds, or execution mechanics.</li></ul>
+<ul><li>Outcome disclosure: a record of the result and, where relevant, the implementation status, so the community can compare the decision with what was delivered.</li></ul>
+<p>The Governance Hub is planned, and the detailed rules are not yet specified in the supplied materials. No particular voting formula or binding legal authority should be inferred.</p>
+<h2>6.4 Treasury Hub — planned</h2>
+<p>Treasury Hub is planned to support treasury oversight, controlled allocation, reserve tracking, and reporting. The project whitepaper describes the treasury as a long-term funding engine for audits, grants, infrastructure, research, partnerships, and ecosystem growth.</p>
+<ul><li>Allocation oversight: organise proposed uses of treasury resources and connect material allocations to a documented review or approval process.</li></ul>
+<ul><li>Reserve tracking: help maintain visibility into available reserves, committed resources, and movements over time.</li></ul>
+<ul><li>Reporting: disclose treasury inflows, approvals, uses of funds, reserve balances, and measurable impact where data is available.</li></ul>
+<ul><li>Capital discipline: follow the stated principles of capital preservation, allocations tied to measurable outcomes, and governance review before material distribution.</li></ul>
+<p>The supplied materials do not specify custody arrangements, signing thresholds, multisignature providers, exact approval thresholds, or whether the Hub will execute transactions directly. These are important design decisions that should be published before users rely on the module.</p>
+<h2>6.5 Analytics Hub — planned</h2>
+<p>Analytics Hub is planned to provide ecosystem intelligence, operational performance visibility, and long-range decision support. Its intended role is to help teams understand how their ecosystem is performing and whether programmes are producing the results they were designed to achieve.</p>
+<ul><li>Operational visibility: bring relevant platform and ecosystem indicators into a more coherent reporting view.</li></ul>
+<ul><li>Performance measurement: support evaluation of user activity, product adoption, programme participation, and other metrics selected by the project.</li></ul>
+<ul><li>Decision support: help teams identify trends, compare activity against objectives, and inform future allocation or product priorities.</li></ul>
+<ul><li>Long-range insight: provide a basis for evaluating ecosystem development over time rather than relying only on isolated launch metrics.</li></ul>
+<p>The supplied materials do not identify the final metrics, integrations, data providers, or AI features within Analytics Hub. AI-assisted insights appear in the 2030 roadmap and should not be represented as a current Analytics Hub feature.</p>
+<h2>6.6 How the modules are intended to work together</h2>
+<p>A typical lifecycle could begin with a team entering the Portal and using Token Studio to configure and deploy a token. The team may then use liquidity preparation tools and communicate launch details to its community. As the ecosystem grows, governance processes can help participants review proposals and decide on initiatives. Treasury workflows can track approved resources and report how funds are used. Analytics can then help evaluate whether the initiatives are meeting their objectives.</p>
+<p>This lifecycle illustrates the intended architecture, not a claim that every step is already available in one fully integrated production workflow. Token Studio is identified as live; the other three hubs are planned.</p>
+<h1>7. PHELIX token overview and utility</h1>
+<h2>7.1 Token profile</h2>
+<p>The supplied tokenomics materials identify PHELIX as a BEP-20 token on BNB Chain, with a fixed total supply of 1,000,000,000 tokens. The contract address is stated to be published at TGE. Until an official contract address is published and independently verified, readers should not rely on unofficial addresses or token listings.</p>
+<h2>7.2 Intended utility</h2>
+<p>PHELIX is described as the native token for governance participation, ecosystem incentives, premium access, treasury coordination, and community programmes. These categories describe intended utility. The exact eligibility rules, fee schedules, staking or delegation mechanics, and technical implementation are not fully specified in the supplied materials.</p>
+<h2>7.3 Governance participation</h2>
+<p>The stated governance utility means PHELIX is intended to have a role in community participation and decision processes. Token-based governance can provide a transparent way to record participation, but it also raises design questions: whether voting power is proportional to balances, whether delegation is supported, how proposals qualify, what quorum is required, and how conflicts of interest are handled. The project materials do not yet define these parameters.</p>
+<h2>7.4 Ecosystem incentives and community programmes</h2>
+<p>The token is intended to support ecosystem incentives and community programmes. Such programmes may be used to encourage participation, contributions, development, education, or other ecosystem activities. The tokenomics allocation reserves 180 million PHELIX (18%) for Community &amp; Rewards and 220 million (22%) for Ecosystem Growth. The actual distribution criteria and programme rules should be published before each programme begins.</p>
+<h2>7.5 Premium access</h2>
+<p>Premium access is listed as an intended utility. This may involve access to selected platform features or service tiers, but the supplied materials do not specify which features will be gated, whether access will be based on holding or spending tokens, or whether access levels can change. No particular premium entitlement should be assumed until it is formally announced.</p>
+<h2>7.6 Treasury coordination</h2>
+<p>Treasury coordination is also listed as a token utility. The project materials describe governance review and transparent reporting for material treasury allocations. They do not specify that holding PHELIX creates a direct claim on treasury assets, revenue, profits, or distributions. PHELIX should not be described as a share, debt instrument, or right to a portion of treasury holdings on the basis of the supplied materials.</p>
+<h2>7.7 Utility depends on delivery</h2>
+<p>The practical value of any utility depends on whether the relevant platform modules are released, the rules are published, and users adopt them. Since Governance Hub, Treasury Hub, and Analytics Hub are identified as planned, the related utility mechanics may evolve as those modules are developed. Utility descriptions are not promises of token price appreciation or financial return.</p>
+<h1>8. Tokenomics and supply framework</h1>
+<h2>8.1 Core supply parameters</h2>
+<p>The project materials state a fixed total supply of 1,000,000,000 PHELIX on BNB Chain. The stated planning/listing reference price is USD 0.05 per token. At that reference price, the implied fully diluted valuation is USD 50,000,000. The materials state that 120,000,000 tokens (12% of supply) are scheduled for TGE, corresponding to a notional initial market capitalisation of USD 6,000,000 at USD 0.05.</p>
+<p>These dollar values are arithmetic illustrations using the stated reference price. They are not guaranteed market prices, exchange prices, liquidity levels, or valuations. The market price may be materially higher or lower, and market capitalisation depends on actual circulating supply and market price.</p>
+<h2>8.2 Allocation summary</h2>
+<table>
+<tr>
+<th>Allocation</th>
+<th>Tokens</th>
+<th>Share</th>
+<th>Illustrative value at $0.05</th>
+</tr>
+<tr>
+<td>Ecosystem Growth</td>
+<td>220,000,000</td>
+<td>22%</td>
+<td>$11,000,000</td>
+</tr>
+<tr>
+<td>Strategic / Private Sale</td>
+<td>200,000,000</td>
+<td>20%</td>
+<td>$10,000,000</td>
+</tr>
+<tr>
+<td>Community &amp; Rewards</td>
+<td>180,000,000</td>
+<td>18%</td>
+<td>$9,000,000</td>
+</tr>
+<tr>
+<td>Team &amp; Advisors</td>
+<td>140,000,000</td>
+<td>14%</td>
+<td>$7,000,000</td>
+</tr>
+<tr>
+<td>Treasury Reserve</td>
+<td>110,000,000</td>
+<td>11%</td>
+<td>$5,500,000</td>
+</tr>
+<tr>
+<td>Liquidity Provision</td>
+<td>90,000,000</td>
+<td>9%</td>
+<td>$4,500,000</td>
+</tr>
+<tr>
+<td>Marketing &amp; Partnerships</td>
+<td>60,000,000</td>
+<td>6%</td>
+<td>$3,000,000</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>1,000,000,000</td>
+<td>100%</td>
+<td>$50,000,000</td>
+</tr>
+</table>
+<h2>8.3 Ecosystem Growth — 220 million (22%)</h2>
+<p>This is the largest allocation and is intended to support the development and expansion of the OpenHelix ecosystem. The category may support ecosystem initiatives, integrations, growth programmes, and other activities aligned with platform adoption. Because the allocation is substantial, the project should communicate the purpose of each material distribution, the recipient or programme, the expected deliverables, and the outcome achieved.</p>
+<p>The stated vesting schedule releases 8% of this allocation at TGE (17.6 million tokens), followed by a three-month cliff and linear release over the subsequent 45 months. The 45-month linear period is the schedule stated in the detailed whitepaper materials.</p>
+<h2>8.4 Strategic / Private Sale — 200 million (20%)</h2>
+<p>The strategic/private allocation represents 20% of total supply. The supplied materials state that the project raised USD 5,000,000 at USD 0.025 per PHELIX, corresponding to 200,000,000 tokens. They also state that there is no public sale. The stated private-round price is half the USD 0.05 planning/listing reference price; this comparison is historical/project-supplied information and does not establish a guaranteed listing price or return.</p>
+<p>The stated vesting schedule releases 5% of the allocation (10 million tokens) at TGE, followed by a six-month cliff and linear release over 18 months, reaching full vesting at month 24. The project should ensure that definitive investor agreements and the public vesting schedule are consistent.</p>
+<h2>8.5 Community &amp; Rewards — 180 million (18%)</h2>
+<p>This allocation is intended to support community participation and reward programmes. Possible programme categories could include contribution rewards, ecosystem participation, education, user onboarding, or other community initiatives, but the supplied materials do not define the final programme rules. Distribution criteria should be published clearly to reduce uncertainty and help participants understand what activity qualifies.</p>
+<p>The stated schedule releases 8% of the allocation at TGE (14.4 million tokens), followed by linear release over 48 months. Distribution from this allocation may occur through multiple programmes, subject to the project&#x27;s published rules.</p>
+<h2>8.6 Team &amp; Advisors — 140 million (14%)</h2>
+<p>This allocation is reserved for team members and advisors. The stated purpose of vesting is to align long-term contributor incentives with project delivery rather than making the full allocation available at launch. The schedule provides no TGE unlock, a 12-month cliff, and linear release over the following 36 months, with full vesting at month 48.</p>
+<p>This whitepaper intentionally does not include individual team biographies or personal details. The allocation category and vesting terms are included because they form part of the token supply framework.</p>
+<h2>8.7 Treasury Reserve — 110 million (11%)</h2>
+<p>The Treasury Reserve is intended to provide resources for long-term sustainability, including potential support for audits, grants, infrastructure, research, partnerships, and ecosystem growth as described in the project materials. A reserve is useful only if its use is governed and reported responsibly. The project&#x27;s stated principles are capital preservation, measurable outcomes, and governance review before material distribution.</p>
+<p>The stated schedule has no TGE unlock, a six-month cliff, and linear release over the following 42 months, reaching full vesting at month 48. Vesting indicates when tokens become unlocked under the schedule; it does not itself establish how or when the treasury will spend them.</p>
+<h2>8.8 Liquidity Provision — 90 million (9%)</h2>
+<p>This allocation is intended to support liquidity provision. The materials state that 80% of the allocation (72 million tokens) is used to seed decentralised exchange pools at TGE and that the liquidity-provider position is locked. The remaining 18 million tokens are added over six months.</p>
+<p>An important distinction applies: tokens may be described as unlocked for the purpose of creating liquidity while the LP position itself is locked. Unlocked tokens or tokens deposited into a pool are not necessarily freely transferable by the project. The exact lock mechanism, duration, address, and evidence of the lock should be published and independently verifiable. Liquidity provision does not guarantee market depth, price stability, or the ability to sell at a particular price.</p>
+<h2>8.9 Marketing &amp; Partnerships — 60 million (6%)</h2>
+<p>This allocation is intended to support awareness, communications, strategic relationships, and partnership activity. Effective use should be tied to defined objectives and transparent reporting. Examples of useful reporting include the purpose of a campaign, the deliverables agreed with a partner, the amount allocated, and the results achieved. The schedule releases 10% of the allocation at TGE (6 million tokens), followed by linear release over 24 months.</p>
+<h2>8.10 Tokenomics totals and interpretation</h2>
+<p>The seven allocation categories sum to 1,000,000,000 PHELIX and 100% of the stated supply. The stated TGE amounts also sum to 120,000,000 tokens (12%) when the 72 million liquidity tokens are counted as part of the TGE allocation. The treatment of locked LP positions is important when interpreting circulating-supply figures. The project&#x27;s published milestones should be accompanied by a clear methodology explaining whether locked LP tokens are counted as circulating, unlocked, or otherwise restricted.</p>
+<h1>9. Vesting and 48-month unlock schedule</h1>
+<h2>9.1 Why vesting is used</h2>
+<p>Vesting spreads the release of allocated tokens over time. It can reduce the amount of supply becoming transferable at once, create a clearer schedule for market participants, and align access to allocations with the intended duration of ecosystem programmes or contributor commitments. Vesting does not eliminate selling pressure, guarantee price stability, or prevent recipients from selling tokens after they become transferable.</p>
+<h2>9.2 Allocation-level schedule</h2>
+<table>
+<tr>
+<th>Allocation</th>
+<th>TGE unlock</th>
+<th>Post-TGE release</th>
+</tr>
+<tr>
+<td>Ecosystem Growth</td>
+<td>8% of allocation (17.6M)</td>
+<td>3-month cliff, then linear over 45 months</td>
+</tr>
+<tr>
+<td>Strategic / Private Sale</td>
+<td>5% (10M)</td>
+<td>6-month cliff, then linear over 18 months</td>
+</tr>
+<tr>
+<td>Community &amp; Rewards</td>
+<td>8% (14.4M)</td>
+<td>Linear over 48 months</td>
+</tr>
+<tr>
+<td>Team &amp; Advisors</td>
+<td>0%</td>
+<td>12-month cliff, then linear over 36 months</td>
+</tr>
+<tr>
+<td>Treasury Reserve</td>
+<td>0%</td>
+<td>6-month cliff, then linear over 42 months</td>
+</tr>
+<tr>
+<td>Liquidity Provision</td>
+<td>80% (72M)</td>
+<td>LP position described as locked; remaining 18M added over 6 months</td>
+</tr>
+<tr>
+<td>Marketing &amp; Partnerships</td>
+<td>10% (6M)</td>
+<td>Linear over 24 months</td>
+</tr>
+</table>
+<h2>9.3 Understanding a cliff</h2>
+<p>A cliff is an initial period during which no additional tokens from the relevant post-TGE vesting stream are released. For example, the Team &amp; Advisors allocation has no TGE unlock and a 12-month cliff. Under the stated schedule, the linear release begins after the cliff and continues over the next 36 months. A cliff does not mean the allocation is cancelled; it means its scheduled release is delayed.</p>
+<h2>9.4 Understanding linear release</h2>
+<p>A linear release distributes the relevant balance in equal portions over the stated period, subject to the final contract or administrative schedule. For example, the 200 million Strategic / Private Sale allocation has 10 million released at TGE. After the six-month cliff, the remaining 190 million is scheduled to release over 18 months. Exact monthly amounts and rounding should be confirmed against the definitive tokenomics contract or schedule.</p>
+<h2>9.5 Circulating-supply milestones</h2>
+<table>
+<tr>
+<th>Milestone</th>
+<th>Circulating supply</th>
+<th>Share of total supply</th>
+<th>Notional value at $0.05</th>
+</tr>
+<tr>
+<td>TGE</td>
+<td>120,000,000</td>
+<td>12.0%</td>
+<td>$6,000,000</td>
+</tr>
+<tr>
+<td>Month 12</td>
+<td>325,927,619</td>
+<td>32.6%</td>
+<td>$16,296,381</td>
+</tr>
+<tr>
+<td>Month 24</td>
+<td>653,062,857</td>
+<td>65.3%</td>
+<td>$32,653,143</td>
+</tr>
+<tr>
+<td>Month 36</td>
+<td>826,531,429</td>
+<td>82.7%</td>
+<td>$41,326,571</td>
+</tr>
+<tr>
+<td>Month 48</td>
+<td>1,000,000,000</td>
+<td>100.0%</td>
+<td>$50,000,000</td>
+</tr>
+</table>
+<p>The milestone figures above are the figures supplied in the project tokenomics materials. Dollar values are simple calculations at the USD 0.05 reference price and should not be read as market capitalisation forecasts. Actual circulating supply may also depend on lock conditions, the treatment of liquidity-provider positions, contract restrictions, and the timing of actual distributions.</p>
+<h2>9.6 Reading the four-year schedule</h2>
+<p>At TGE, the project materials show 120 million tokens, or 12%, as the initial circulating figure. The first year increases to approximately 325.9 million tokens (32.6%). By month 24, the stated figure is approximately 653.1 million (65.3%), reflecting the start and completion of several allocation releases. By month 36, the stated figure is approximately 826.5 million (82.7%). At month 48, the full 1 billion supply is shown as released.</p>
+<p>The project materials state that Team &amp; Advisors receive no TGE unlock and begin vesting after a 12-month cliff. They also state that the Strategic / Private Sale and Marketing &amp; Partnerships allocations are fully released by month 24. The Treasury Reserve and Ecosystem Growth allocations continue releasing into the later part of the schedule.</p>
+<h2>9.7 Transparency expected around unlocks</h2>
+<p>For meaningful public tracking, OpenHelix should publish the token contract address, vesting wallet or contract addresses where applicable, the exact monthly release table, any LP lock contract or proof, and a clear definition of circulating supply. Any changes to allocations or vesting should be documented with the reason, approval process, effective date, and updated supply calculations.</p>
+<h1>10. Governance model</h1>
+<p>OpenHelix describes its approach as governance-first. The supplied materials state that community members should be able to submit proposals, discuss initiatives, vote, and review treasury decisions. Major actions such as grants, partnerships, treasury use, and material upgrades are intended to follow transparent and auditable procedures.</p>
+<h2>10.1 Proposal lifecycle</h2>
+<p>A mature proposal process typically begins with a written submission describing the requested action, its purpose, expected impact, estimated cost, implementation plan, risks, and accountable owner. The proposal can then move through discussion and review before voting. After a decision, the result and implementation status should be made visible to participants.</p>
+<h2>10.2 Voting rules and participation</h2>
+<p>The project materials state that voting rules should be explicit, reviewable, and consistently applied. They do not specify the exact voting formula. Before Governance Hub is relied upon for material decisions, OpenHelix should publish eligibility, voting weight, quorum, proposal thresholds, voting duration, delegation rules if any, treatment of abstentions, and procedures for disputes or emergency actions.</p>
+<h2>10.3 Execution and accountability</h2>
+<p>A vote is only one part of governance. The project should distinguish between a proposal being approved, a transaction being executed, and the intended outcome being delivered. Reporting should identify the decision, the responsible party, the transaction or implementation reference where applicable, and any material deviation from the approved plan.</p>
+<h2>10.4 Governance limitations</h2>
+<p>Token-based governance can be affected by concentration of token holdings, low voter participation, coordinated voting, conflicts of interest, technical failures, and legal constraints. A governance process does not guarantee that every decision is correct or that a community vote can override applicable law, contractual obligations, or technical limitations.</p>
+<h1>11. Treasury model</h1>
+<p>The treasury is described as a long-term funding engine for audits, grants, infrastructure, research, partnerships, and ecosystem growth. The stated operating principles are capital preservation over unsupervised spending, allocations tied to measurable ecosystem outcomes, and governance review before material distribution.</p>
+<h2>11.1 Treasury inflows and reserves</h2>
+<p>A clear treasury model should distinguish incoming resources, available reserves, committed but unspent funds, and amounts already deployed. Reporting these categories separately helps stakeholders understand the difference between a headline treasury balance and resources that are actually available for new initiatives.</p>
+<h2>11.2 Allocation and approval</h2>
+<p>Material allocations should have a documented purpose, budget, expected deliverables, approval record, and accountable owner. Where a programme is ongoing, subsequent funding can be assessed against progress and evidence of results. The supplied materials do not define approval thresholds or signing arrangements, so those details remain to be specified.</p>
+<h2>11.3 Reporting standard</h2>
+<p>The project whitepaper states that transparent reporting should cover treasury inflows, approvals, use of funds, reserve balances, and measurable impact. In practice, a useful report would also identify the reporting period, asset denomination, relevant wallet or transaction references, outstanding commitments, and any material risks or deviations.</p>
+<h2>11.4 Sustainability</h2>
+<p>A sustainable treasury balances current ecosystem needs with the ability to fund future security, infrastructure, development, and growth. Spending should not be driven solely by short-term visibility. The stated preference for capital preservation and outcome-linked allocations is intended to encourage disciplined deployment over time.</p>
+<h1>12. Security, risk management and privacy</h1>
+<h2>12.1 Non-custodial approach</h2>
+<p>The project materials state that OpenHelix is intended to be non-custodial where possible. In a non-custodial workflow, users retain control of their wallet, private keys, and transaction approvals. A connected website may prepare a transaction, but the user must review and sign it in their wallet. Users should never share seed phrases or private keys with the platform or any person claiming to represent it.</p>
+<h2>12.2 Smart-contract and application security</h2>
+<p>Smart contracts can contain bugs, design flaws, or vulnerabilities that may result in irreversible losses. The project materials refer to contract review, testing discipline, monitoring, and incident response readiness as intended safeguards. No independent audit report was supplied for this document. Accordingly, this whitepaper does not claim that any contract or module has been audited or is free of vulnerabilities.</p>
+<p>Before deploying or using contracts with material value, users should review available audit reports, contract verification, permissions, upgrade controls, ownership and administrative roles, and any disclosed limitations. The project should publish audit scope, auditor identity, findings, remediation status, and dates when those materials become available.</p>
+<h2>12.3 Operational security</h2>
+<p>Security also depends on access management, infrastructure controls, monitoring, secure development practices, backup procedures, incident response, and third-party dependencies. A platform can use smart contracts and still be exposed to compromised accounts, malicious front ends, compromised dependencies, phishing, DNS or hosting incidents, and user mistakes.</p>
+<h2>12.4 Privacy and data handling</h2>
+<p>The supplied privacy materials describe OpenHelix as a primarily non-custodial, on-chain toolset. Core use is described as not requiring accounts, names, or identity documents. Public blockchain data such as wallet addresses and signed transactions is recorded on public networks and is not private to OpenHelix.</p>
+<p>The source materials state that hosting may process basic technical information such as IP address, browser type, and timestamps. Optional contact or update sign-ups may involve details such as an email address. The materials also state that Google Tag Manager and Google Analytics are used to understand website usage, including pages visited, approximate location, device/browser type, and product actions. They state that wallet addresses, private keys, and personal identity information are not sent to those analytics tools.</p>
+<p>The privacy materials say OpenHelix does not take custody of funds, ask for seed phrases or private keys, or sell personal data. They also identify possible third-party services such as hosting providers, block explorers, price data sources, RPC endpoints, and decentralised exchanges. Those providers may process information under their own policies.</p>
+<h2>12.5 Privacy limitations</h2>
+<p>Public blockchain records generally cannot be edited or deleted by the platform. Connecting a wallet exposes the public address to the website and may allow the website to prepare transactions for user approval. Users should consider that blockchain activity can be analysed by third parties even if the platform does not collect identity documents.</p>
+<h2>12.6 Incident response and disclosure</h2>
+<p>The project materials identify incident response readiness as an operating requirement but do not provide a detailed incident-response plan. A mature public policy should explain how vulnerabilities can be reported, how incidents are triaged, how users are notified, what emergency controls may exist, and how post-incident findings are disclosed.</p>
+<h1>13. Roadmap: 2026–2030</h1>
+<p>The roadmap below follows the phases stated in the supplied OpenHelix whitepaper and investor deck. These are planned development priorities, not guaranteed delivery dates. Actual timing and scope may change due to technical, security, operational, funding, integration, or market considerations.</p>
+<h2>2026 — Core platform and launch foundations</h2>
+<p>The 2026 phase focuses on the core platform, Token Studio, onboarding systems, and governance foundations. The investor deck also references the strategic round. Token Studio is identified as live in the supplied deck. The wider objective is to establish the main user entry point, improve onboarding, and lay the groundwork for the governance and operating processes that will support a broader platform.</p>
+<ul><li>Consolidate the Portal as the primary entry point for platform workflows.</li></ul>
+<ul><li>Continue development and operation of Token Studio, including the described token creation, management, guided liquidity, and explorer verification capabilities.</li></ul>
+<ul><li>Develop onboarding systems to help users understand setup, deployment, and launch preparation.</li></ul>
+<ul><li>Establish governance foundations, including proposal review and transparent decision principles.</li></ul>
+<h2>2027 — Liquidity tools, developer resources and multi-chain expansion</h2>
+<p>The 2027 phase is intended to extend launch support beyond initial token deployment. Liquidity tools are intended to improve the preparation and management of liquidity-related workflows. Developer resources are intended to make it easier for technical contributors to work with the platform. Multi-chain expansion is intended to broaden the networks supported by OpenHelix.</p>
+<ul><li>Develop additional liquidity-related tooling and workflow guidance.</li></ul>
+<ul><li>Publish or expand developer resources, subject to the eventual scope of documentation and integrations.</li></ul>
+<ul><li>Progress multi-chain support beyond the networks already identified in the source materials.</li></ul>
+<h2>2028 — Fundraising infrastructure, grants programme and governance maturity</h2>
+<p>The 2028 phase focuses on ecosystem financing and more mature community coordination. Fundraising infrastructure is identified as a planned area, alongside a grants programme and governance maturity. These priorities are intended to help projects and ecosystems coordinate capital, community support, and decisions through clearer processes.</p>
+<ul><li>Develop fundraising infrastructure, with its operating and eligibility model to be defined.</li></ul>
+<ul><li>Establish or expand a grants programme with transparent criteria and reporting.</li></ul>
+<ul><li>Mature governance workflows, rules, proposal review, voting, and outcome disclosure.</li></ul>
+<h2>2029 — Enterprise integrations, advanced analytics and partnerships</h2>
+<p>The 2029 phase is intended to make OpenHelix more useful to larger organisations and ecosystem operators. Enterprise integrations may connect platform workflows to external systems, while advanced analytics is intended to improve performance visibility and decision support. Strategic partnerships are expected to support distribution, integrations, or ecosystem reach.</p>
+<ul><li>Pursue enterprise integrations based on validated user requirements and security review.</li></ul>
+<ul><li>Advance analytics capabilities and reporting depth.</li></ul>
+<ul><li>Build strategic partnerships that support platform adoption and ecosystem development.</li></ul>
+<h2>2030 — Global expansion, AI-assisted insights and cross-chain governance</h2>
+<p>The 2030 phase describes a broader ecosystem horizon. Global expansion is intended to extend reach across communities and markets. AI-assisted insights are identified as a future roadmap area, not a current product claim. Cross-chain governance is intended to support coordination across multiple blockchain ecosystems, subject to technical and governance design.</p>
+<ul><li>Expand the ecosystem and platform reach internationally, subject to applicable requirements.</li></ul>
+<ul><li>Explore AI-assisted insights for interpreting ecosystem and operational data.</li></ul>
+<ul><li>Progress cross-chain governance concepts and implementation where technically feasible.</li></ul>
+<h2>13.1 How roadmap progress should be assessed</h2>
+<p>Progress should be evaluated against released functionality, documented integrations, security review, active usage, and measurable outcomes—not solely against announcements. A roadmap update should distinguish shipped features, testing or beta features, work in progress, and deferred items.</p>
+<h1>14. Risks and important considerations</h1>
+<p>Participation in blockchain platforms and digital assets involves significant risk. The following list is not exhaustive and should be read together with the platform&#x27;s current terms, policies, and any formal token documentation.</p>
+<h2>14.1 Token price and market risk</h2>
+<p>The market price of PHELIX may fluctuate substantially and may fall below any planning or reference price. There is no guarantee of appreciation, trading volume, market depth, or a market for the token. A notional FDV calculated from a reference price is not a prediction of market value.</p>
+<h2>14.2 Liquidity risk</h2>
+<p>Liquidity may be limited, fragmented, or unavailable. Users may be unable to buy or sell at the price they expect. Liquidity pools can be affected by volatility, impermanent loss, pool imbalances, smart-contract issues, and changes in market participation. A stated liquidity allocation does not guarantee adequate liquidity.</p>
+<h2>14.3 Smart-contract and blockchain risk</h2>
+<p>Smart contracts, wallets, bridges, RPC providers, block explorers, and blockchain networks may experience bugs, exploits, outages, congestion, reorganisations, or other failures. On-chain transactions are generally irreversible. A transaction signed by a user may result in permanent loss if the destination or parameters are incorrect.</p>
+<h2>14.4 Product delivery risk</h2>
+<p>Some OpenHelix modules and roadmap items are planned rather than live. Development may be delayed, modified, reduced in scope, or discontinued. Users should distinguish current functionality from proposed future features and should not make decisions on the assumption that planned features will necessarily be delivered.</p>
+<h2>14.5 Token unlock and supply risk</h2>
+<p>As tokens vest and become transferable, the available supply may increase. Recipients may sell or transfer tokens after unlock, which can affect market price and liquidity. Actual circulating supply may differ from estimates depending on lock treatment, contract implementation, and distribution timing.</p>
+<h2>14.6 Governance risk</h2>
+<p>Governance can be affected by low participation, concentrated voting power, conflicts of interest, proposal manipulation, technical failures, or unclear rules. A community decision may not produce the intended outcome and may not be legally binding in every context.</p>
+<h2>14.7 Treasury and allocation risk</h2>
+<p>Treasury resources may be misallocated, lost, mismanaged, or exposed to market and operational risks. Grant and partnership outcomes are uncertain. Governance review and reporting can improve discipline but cannot guarantee that every expenditure will produce a positive result.</p>
+<h2>14.8 Cybersecurity and user risk</h2>
+<p>Users may be exposed to phishing, fake websites, malicious contracts, compromised devices, social engineering, or loss of private keys. Users are responsible for verifying official channels, contract addresses, network settings, and transaction details before signing.</p>
+<h2>14.9 Third-party dependency risk</h2>
+<p>OpenHelix may rely on external providers such as hosting services, RPC endpoints, analytics services, block explorers, wallets, decentralised exchanges, and data providers. Outages, policy changes, security incidents, or discontinuation by those providers may affect platform availability or functionality.</p>
+<h2>14.10 Legal, regulatory and tax risk</h2>
+<p>The legal treatment of digital assets and blockchain services varies by jurisdiction and may change. Users are responsible for understanding and complying with laws and tax obligations applicable to them. The project&#x27;s stated Singapore base does not imply any particular licence, approval, or regulatory status.</p>
+<h2>14.11 No assurance of success</h2>
+<p>OpenHelix may not achieve its development, adoption, partnership, or ecosystem objectives. The roadmap, token utility, and platform strategy are subject to execution and external conditions. No assurance is given that any target, feature, or milestone will be achieved.</p>
+<h1>15. Disclaimers and use of this document</h1>
+<p>This whitepaper is provided for general informational purposes only. It is not financial, investment, legal, tax, accounting, or other professional advice, and it is not an offer, invitation, or solicitation to buy or sell any token, security, or financial instrument.</p>
+<p>Nothing in this document should be interpreted as a promise, guarantee, or representation that PHELIX will have a particular price, value, liquidity, exchange listing, or return. Any reference price, valuation, fundraising amount, supply milestone, or roadmap target is based on project-supplied materials and may change or may not be achieved.</p>
+<p>PHELIX is described in the supplied materials as a token intended for platform participation, governance, and ecosystem utility. The supplied materials do not establish a right to dividends, profits, ownership, repayment, or a claim over OpenHelix assets. Users should not assume such rights exist.</p>
+<p>The platform and its modules may be updated, changed, suspended, or discontinued. Planned features may not be delivered. To the extent permitted by applicable law, the project makes no guarantee that the platform will be uninterrupted, error-free, secure, or suitable for every user&#x27;s purpose.</p>
+<p>Users are responsible for safeguarding their wallets, private keys, seed phrases, devices, and accounts; checking contract addresses and transaction details; and assessing the risks of blockchain activity. OpenHelix cannot reverse an irreversible on-chain transaction or recover a lost private key.</p>
+<p>This document is based on project materials supplied for drafting. No independent audit, legal opinion, financial audit, verification of fundraising, or confirmation of corporate registration was supplied. Readers should independently verify material claims and obtain professional advice where appropriate.</p>
+<p>OpenHelix may revise this document as the platform, token utility, technical design, roadmap, and applicable requirements evolve. The latest official project publications should be consulted for current information. In the event of inconsistency, definitive contracts, official on-chain records, and legally binding documents may govern the relevant matter.</p>
+<h1>16. Project information and contact references</h1>
+<p>The supplied project materials state that OpenHelix is based in Singapore. No verified legal entity name, registration number, registered office, or regulatory licence information was supplied for this document. Such details should be inserted only after confirmation against official records.</p>
+<p>Project links appearing in the supplied materials: Website — opnhelix.xyz; Telegram — t.me/openhelix; X — x.com/Openhelixx. Users should verify that these are the current official channels before connecting a wallet, sending funds, or relying on announcements.</p>
+<h1>Appendix A — Tokenomics quick reference</h1>
+<table>
+<tr>
+<th>Item</th>
+<th>Project-supplied information</th>
+</tr>
+<tr>
+<td>Token</td>
+<td>PHELIX</td>
+</tr>
+<tr>
+<td>Network / standard</td>
+<td>BNB Chain / BEP-20</td>
+</tr>
+<tr>
+<td>Total supply</td>
+<td>1,000,000,000 PHELIX</td>
+</tr>
+<tr>
+<td>Planning/listing reference price</td>
+<td>USD 0.05</td>
+</tr>
+<tr>
+<td>Indicative fully diluted valuation</td>
+<td>USD 50,000,000 at USD 0.05</td>
+</tr>
+<tr>
+<td>TGE allocation / circulating figure</td>
+<td>120,000,000 PHELIX / 12%</td>
+</tr>
+<tr>
+<td>Indicative TGE market capitalisation</td>
+<td>USD 6,000,000 at USD 0.05</td>
+</tr>
+<tr>
+<td>Strategic/private round</td>
+<td>USD 5,000,000 at USD 0.025 per token, as stated in source materials</td>
+</tr>
+<tr>
+<td>Public sale</td>
+<td>Source materials state there is no public sale</td>
+</tr>
+<tr>
+<td>Contract address</td>
+<td>To be published at TGE, according to source materials</td>
+</tr>
+<tr>
+<td>Full release horizon</td>
+<td>48 months</td>
+</tr>
+</table>
+<p>All figures should be checked against final token contracts, definitive agreements, and official disclosures before publication or reliance.</p>
+<h1>Appendix B — Status distinctions</h1>
+<ul><li>Live, as identified in the supplied investor deck: Token Studio, including no-code token creation on seven EVM mainnets, token management, guided liquidity, and one-file explorer verification.</li></ul>
+<ul><li>Planned: Governance Hub, Treasury Hub, and Analytics Hub.</li></ul>
+<ul><li>Roadmap items: liquidity tools, developer resources, multi-chain expansion, fundraising infrastructure, grants programme, governance maturity, enterprise integrations, advanced analytics, strategic partnerships, global expansion, AI-assisted insights, and cross-chain governance.</li></ul>
+<ul><li>Not supplied or not confirmed for this document: exact list of seven EVM networks; final contract address; independent audit reports; detailed governance voting formula; treasury custody/signing architecture; final Analytics Hub metrics and integrations; verified legal entity and licence particulars.</li></ul>
+<h1>Appendix C — Glossary</h1>
+<p>BEP-20: A token standard used on BNB Chain for fungible tokens.</p>
+<p>Blockchain: A distributed ledger in which transactions are recorded and validated by a network.</p>
+<p>Circulating supply: The amount of tokens treated as circulating under a stated methodology. Locked or restricted tokens may be treated differently by different reporting sources.</p>
+<p>Cliff: An initial period during which no further tokens are released under a vesting schedule.</p>
+<p>DAO: A decentralised autonomous organisation that coordinates participants and decisions using rules, often supported by blockchain-based tools.</p>
+<p>EVM: Ethereum Virtual Machine, the execution environment used by Ethereum-compatible blockchains.</p>
+<p>FDV: Fully diluted valuation, commonly calculated by multiplying token price by total or maximum supply.</p>
+<p>LP: Liquidity provider or liquidity-provider position in a decentralised exchange pool.</p>
+<p>TGE: Token Generation Event, the event at which a token is created or initially distributed/launched.</p>
+<p>Vesting: A schedule under which allocated tokens become unlocked over time.</p>
+</body></html>
