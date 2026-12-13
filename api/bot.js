@@ -66,16 +66,16 @@ export default async function handler(req, res) {
           "Total supply: <b>1,000,000,000</b> (fixed, BNB Chain)\n" +
           "Initial FDV: <b>$50M</b> (listing price $0.05)\n" +
           "Strategic round: <b>$5M raised at $0.025</b> (200M PHELIX)\n" +
-          "Circulating at TGE: <b>120,000,000 (12%)</b> · $6M market cap\n" +
+          "Circulating at TGE: <b>400,000,000 (40%)</b> · $20M market cap\n" +
           "Full unlock: <b>48 months</b> · no public sale\n\n" +
           "• Ecosystem Growth — 22% (220M)\n" +
           "• Strategic / Private Sale — 20% (200M), 6-mo cliff\n" +
           "• Community &amp; Rewards — 18% (180M)\n" +
           "• Team &amp; Advisors — 14% (140M), 12-mo cliff\n" +
           "• Treasury Reserve — 11% (110M)\n" +
-          "• Liquidity Provision — 9% (90M), 80% at TGE\n" +
+          "• Liquidity Provision — 9% (90M), 100% at TGE\n" +
           "• Marketing &amp; Partnerships — 6% (60M)\n\n" +
-          "Circulating supply: 12% at TGE → 33% Y1 → 65% Y2 → 83% Y3 → 100% Y4.",
+          "Circulating supply: 40% at TGE → 52% Y1 → 76% Y2 → 88% Y3 → 100% Y4.",
         reply_markup: { inline_keyboard: [
           [{ text: "📄 Full 4-year schedule", url: `${SITE}/tokenomics.html` }],
           [{ text: "📊 Download schedule (Excel)", url: `${SITE}/PHELIX-Tokenomics.xlsx` }],
