@@ -1,24 +1,55 @@
 // Telegram bot webhook — handles commands and replies with buttons.
 // Token is read from the TELEGRAM_BOT_TOKEN env var in Vercel (never in code).
-// Set webhook once (see instructions) to point Telegram at /api/bot.
+//
+// Only Telegram may call this. When the webhook is set, Telegram is given a secret that it sends back
+// with every update, and an update without it is refused. The secret is made from the bot token, so
+// there is nothing extra to store. After a new deployment or a new bot token, open
+// https://www.opnhelix.xyz/api/bot?setup=1 once. That only points the bot at this site, so it is
+// harmless if a stranger opens it.
+
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 const SITE = "https://opnhelix.xyz";
+const HOOK = "https://www.opnhelix.xyz/api/bot"; // Telegram does not follow redirects, so this is the final address
 const APP_LINK = "https://t.me/OpenHelixAppBot/Openhelix";
 
+const secretFor = (token) => createHmac("sha256", token).update("openhelix-webhook-v1").digest("hex");
+const sha = (v) => createHash("sha256").update(String(v)).digest();
+
+async function setup(token, res) {
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") return res.status(403).json({ ok: false, error: "Run this on the live site." });
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: HOOK, secret_token: secretFor(token), allowed_updates: ["message", "edited_message"] }),
+    });
+    const j = await r.json();
+    return res.status(200).json(j && j.ok ? { ok: true, note: "The bot is connected." } : { ok: false, error: "Telegram refused. Check the bot token in Vercel." });
+  } catch {
+    return res.status(200).json({ ok: false, error: "Could not reach Telegram. Try again." });
+  }
+}
+
 export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store");
+  const token = process.env.TELEGRAM_BOT_TOKEN;
   // Health check / browser visit
   if (req.method !== "POST") {
+    if (req.query && req.query.setup && token) return setup(token, res);
     return res.status(200).json({ ok: true, bot: "OpenHelix", note: "Webhook is live." });
   }
 
-  const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) return res.status(200).json({ ok: false, error: "Missing TELEGRAM_BOT_TOKEN" });
+
+  const given = (req.headers || {})["x-telegram-bot-api-secret-token"] || "";
+  if (!timingSafeEqual(sha(given), sha(secretFor(token)))) return res.status(401).json({ ok: false, error: "Not from Telegram" });
 
   let update = req.body;
   if (typeof update === "string") { try { update = JSON.parse(update); } catch { update = {}; } }
 
-  const msg = update.message || update.edited_message;
-  if (!msg || !msg.text) return res.status(200).json({ ok: true });
+  const msg = update && (update.message || update.edited_message);
+  if (!msg || typeof msg.text !== "string" || !msg.chat || !Number.isSafeInteger(msg.chat.id)) return res.status(200).json({ ok: true });
 
   const chatId = msg.chat.id;
   const text = msg.text.trim().toLowerCase().split(/\s+/)[0]; // first token, e.g. "/start"
@@ -66,7 +97,7 @@ export default async function handler(req, res) {
           "Total supply: <b>1,000,000,000</b> (fixed, BNB Chain)\n" +
           "Initial FDV: <b>$50M</b> (listing price $0.05)\n" +
           "Strategic round: <b>$5M raised at $0.025</b> (200M PHELIX)\n" +
-          "Circulating at TGE: <b>400,000,000 (40%)</b> · $20M market cap\n" +
+          "Planned release at TGE: <b>400,000,000 (40%)</b>\n" +
           "Full unlock: <b>48 months</b> · no public sale\n\n" +
           "• Ecosystem Growth — 22% (220M)\n" +
           "• Strategic / Private Sale — 20% (200M), 6-mo cliff\n" +
@@ -75,7 +106,8 @@ export default async function handler(req, res) {
           "• Treasury Reserve — 11% (110M)\n" +
           "• Liquidity Provision — 9% (90M), 100% at TGE\n" +
           "• Marketing &amp; Partnerships — 6% (60M)\n\n" +
-          "Circulating supply: 40% at TGE → 52% Y1 → 76% Y2 → 88% Y3 → 100% Y4.",
+          "Planned release: 40% at TGE → 52% Y1 → 76% Y2 → 88% Y3 → 100% Y4.\n\n" +
+          "This is a plan. The token contract does not enforce it.",
         reply_markup: { inline_keyboard: [
           [{ text: "📄 Full 4-year schedule", url: `${SITE}/tokenomics.html` }],
           [{ text: "📊 Download schedule (Excel)", url: `${SITE}/PHELIX-Tokenomics.xlsx` }],

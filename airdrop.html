@@ -154,7 +154,7 @@ label.l{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;c
 <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div></div>
 <canvas id="fx"></canvas>
 <div class="wrap">
-  <div class="top"><div class="logo"><img src="logo-mark.jpg" alt="">OpenHelix</div><div class="live" id="live"><i></i>REWARDS LIVE</div></div>
+  <div class="top"><div class="logo"><img src="logo-mark.jpg" alt="">OpenHelix</div><div class="live" id="live" style="display:none"><i></i>REWARDS LIVE</div></div>
 
   <div class="stage" id="stage">
     <div class="ground"></div>
@@ -184,8 +184,8 @@ label.l{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;c
   </div>
 
   <h1><em>PHELIX + USDT</em> rewards for our creators &amp; early users 🎁</h1>
-  <p class="lede">Add your Telegram, X and wallet, then tap <b style="color:var(--ink)">Register</b>. Your PHELIX and USDT land in your wallet on 17 December.</p>
-  <div class="chips"><span class="chip">Opens <b>25 Nov</b></span><span class="chip">Closes <b>15 Dec</b></span><span class="chip hl">Rewards <b>17 Dec 2026</b></span></div>
+  <p class="lede">Registration closed on 15 December 2026. Thank you to everyone who signed up.</p>
+  <div class="chips"><span class="chip">Opens <b>25 Nov</b></span><span class="chip">Closed <b>15 Dec</b></span><span class="chip hl">Reward date <b>17 Dec 2026</b></span></div>
   <div class="cdl" id="cdl">REWARDS IN</div><div class="cd"><div><b id="cdD">--</b><span>DAYS</span></div><div><b id="cdH">--</b><span>HOURS</span></div><div><b id="cdM">--</b><span>MIN</span></div><div><b id="cdS">--</b><span>SEC</span></div></div>
 
   <div class="steps" id="steps"><div class="st on"><i>1</i>Telegram</div><div class="st"><i>2</i>X</div><div class="st"><i>3</i>Wallet</div><div class="st"><i>4</i>Register</div></div>
@@ -236,7 +236,7 @@ label.l{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;c
   function pad(n){return n<10?'0'+n:''+n}
   var last={};function setv(id,v){if(last[id]!==v){var e=$(id);e.textContent=v;e.classList.remove('t');void e.offsetWidth;e.classList.add('t');last[id]=v;}}
   function tick(){var n=Date.now(),tgt=n<OPENS?OPENS:DROP;$('cdl').textContent=n<OPENS?'REGISTRATION OPENS IN':'REWARDS IN';var s=Math.floor(Math.max(0,tgt-n)/1000);setv('cdD',''+Math.floor(s/86400));setv('cdH',pad(Math.floor(s%86400/3600)));setv('cdM',pad(Math.floor(s%3600/60)));setv('cdS',pad(s%60));}
-  tick();setInterval(tick,1000);
+  if(Date.now()<DROP){tick();setInterval(tick,1000);}else{$('cdl').style.display='none';document.querySelector('.cd').style.display='none';}
   /* typing bubble */
   var say=$('say'),peng=$('peng'),typeT=null,loopT=null;
   function type(t){clearTimeout(typeT);if(reduce){say.textContent=t;return}var chars=Array.from(t),i=0;say.textContent='';(function step(){say.textContent=chars.slice(0,++i).join('');if(i<chars.length)typeT=setTimeout(step,32)})();}
@@ -282,7 +282,7 @@ label.l{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;c
   function setClosed(t,b){$('f').style.display='none';$('bar').parentNode.style.display='none';$('steps').style.display='none';var c=$('closed');c.style.display='block';c.textContent=t;$('live').style.display='none';clearTimeout(loopT);say2(b,'tilt');}
   var now=Date.now();
   if(now<OPENS){setClosed('Registration opens on 25 November 2026. Come back then!','Registration opens 25 November. Stay tuned! 👀');$('live').style.display='flex';$('live').innerHTML='<i></i>OPENS 25 NOV';}
-  else if(now>CLOSES)setClosed('Registration is closed. Rewards are sent on 17 December 2026.','Registration is closed. Rewards are on the way! 🎁');
+  else if(now>CLOSES)setClosed('Registration is closed. Question about your reward? Ask in the official group, t.me/openhelix. Never share your seed phrase and never pay to get a reward.','Registration is closed. Thank you! 🎁');
   else{var saved=null;try{saved=JSON.parse(localStorage.getItem('phelix-airdrop')||'null')}catch(e){}
     if(saved&&saved.a)showDone(saved.t,saved.x,saved.a);else introLoop();}
   function showCount(n){if(n>0)$('count').innerHTML='<b>'+n.toLocaleString('en-US')+'</b> '+(n===1?'wallet':'wallets')+' registered';}

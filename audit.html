@@ -136,7 +136,7 @@ a{color:var(--crimson-2);text-decoration:none}
   <div class="hero">
     <div class="eyebrow">Security Audit</div>
     <h1>OpenHelix audit report</h1>
-    <p>Independent smart contract and application security assessment by Web3 Sentinel. Read the summary below or download the full 19-page report.</p>
+    <p>Smart contract and application security assessment by Web3 Sentinel, dated 2 December 2026. Read the summary below or download the full 19-page report. The report says that the auditor’s independence was not verified.</p>
     <div class="dl">
       <a href="OpenHelix-Security-Audit-Report.pdf" class="btn btn-primary bevel-sm" target="_blank" rel="noopener">View full report (PDF) →</a>
       <a href="OpenHelix-Security-Audit-Report.pdf" class="btn btn-ghost bevel-sm" download>Download PDF</a>
@@ -155,7 +155,7 @@ a{color:var(--crimson-2);text-decoration:none}
 
   <div class="card">
     <h2><span class="diamond"></span> Findings summary</h2>
-    <p class="sub">8 findings and observations in total. No Critical or High severity vulnerabilities. All findings are currently Open, pending remediation and retesting.</p>
+    <p class="sub">8 findings and observations in total. No Critical or High severity vulnerabilities were reported. OpenHelix fixed the six Medium and Low findings on 20 December 2026. Web3 Sentinel has not retested them.</p>
     <div class="sev">
       <div class="c"><b>0</b><span>Critical</span></div>
       <div class="h"><b>0</b><span>High</span></div>
@@ -166,12 +166,12 @@ a{color:var(--crimson-2);text-decoration:none}
     <table class="ftab" style="margin-top:20px">
       <thead><tr><th>ID</th><th>Finding</th><th>Severity</th><th class="hide-sm">Status</th></tr></thead>
       <tbody>
-        <tr><td class="id">API-001</td><td>Airdrop registration reserves unverified identities</td><td><span class="pill m">Medium</span></td><td class="hide-sm">Open</td></tr>
-        <tr><td class="id">API-002</td><td>Telegram uniqueness is checked and written non-atomically</td><td><span class="pill m">Medium</span></td><td class="hide-sm">Open</td></tr>
-        <tr><td class="id">API-003</td><td>Telegram webhook accepts forged updates</td><td><span class="pill m">Medium</span></td><td class="hide-sm">Open</td></tr>
-        <tr><td class="id">API-004</td><td>Verification proxy lacks application-level abuse controls</td><td><span class="pill l">Low</span></td><td class="hide-sm">Open</td></tr>
-        <tr><td class="id">API-005</td><td>Export bearer secret is carried in the request URL</td><td><span class="pill l">Low</span></td><td class="hide-sm">Open</td></tr>
-        <tr><td class="id">INF-001</td><td>Wallet page loads external JavaScript without integrity pinning</td><td><span class="pill l">Low</span></td><td class="hide-sm">Open</td></tr>
+        <tr><td class="id">API-001</td><td>Airdrop registration reserves unverified identities</td><td><span class="pill m">Medium</span></td><td class="hide-sm">Fixed, not retested</td></tr>
+        <tr><td class="id">API-002</td><td>Telegram uniqueness is checked and written non-atomically</td><td><span class="pill m">Medium</span></td><td class="hide-sm">Fixed, not retested</td></tr>
+        <tr><td class="id">API-003</td><td>Telegram webhook accepts forged updates</td><td><span class="pill m">Medium</span></td><td class="hide-sm">Fixed, not retested</td></tr>
+        <tr><td class="id">API-004</td><td>Verification proxy lacks application-level abuse controls</td><td><span class="pill l">Low</span></td><td class="hide-sm">Fixed, not retested</td></tr>
+        <tr><td class="id">API-005</td><td>Export bearer secret is carried in the request URL</td><td><span class="pill l">Low</span></td><td class="hide-sm">Fixed, not retested</td></tr>
+        <tr><td class="id">INF-001</td><td>Wallet page loads external JavaScript without integrity pinning</td><td><span class="pill l">Low</span></td><td class="hide-sm">Fixed, not retested</td></tr>
         <tr><td class="id">OBS-001</td><td>Token allocation and vesting are not enforced by PHELIX source</td><td><span class="pill i">Info</span></td><td class="hide-sm">Open</td></tr>
         <tr><td class="id">OBS-002</td><td>Studio owner can expand supply without a cap</td><td><span class="pill i">Info</span></td><td class="hide-sm">Open</td></tr>
       </tbody>
@@ -180,7 +180,7 @@ a{color:var(--crimson-2);text-decoration:none}
 
   <div class="card">
     <h2><span class="diamond"></span> PHELIX token</h2>
-    <p class="sub">The deployed contract was independently recompiled and matched byte for byte against the on-chain creation and runtime bytecode.</p>
+    <p class="sub">The auditor recompiled the deployed contract and matched it byte for byte against the on-chain creation and runtime bytecode.</p>
     <div class="check"><span class="dot"></span><div><b>Verified deployment on BNB Chain</b><p class="mono"><a href="https://bscscan.com/token/0xcBCBB9519764194391524d4f59488acf9Da6045b" target="_blank" rel="noopener">0xcBCBB9519764194391524d4f59488acf9Da6045b</a></p></div></div>
     <div class="check"><span class="dot"></span><div><b>Fixed supply, no owner</b><p>1,000,000,000 PHELIX minted once at deployment. No mint, pause, blacklist, fee, rebase or upgrade function exists.</p></div></div>
     <div class="check"><span class="dot"></span><div><b>Clean compile and tests</b><p>Zero compiler warnings. 20 contract checks and 10 API checks executed; 50 check runs in total.</p></div></div>
@@ -192,6 +192,7 @@ a{color:var(--crimson-2);text-decoration:none}
     <div class="check"><span class="dot"></span><div><b>Smart contracts</b><p>OpenHelix.sol (PHELIX) and the configurable OpenHelixToken used by Studio.</p></div></div>
     <div class="check"><span class="dot"></span><div><b>Application</b><p>Studio and site pages, plus the airdrop, bot, verify and solmeta API handlers.</p></div></div>
     <div class="check"><span class="dot"></span><div><b>Not covered</b><p>Production hosting, Redis, wallets, RPCs, DEXs/lockers and Telegram account administration.</p></div></div>
+    <div class="note"><span class="diamond"></span><div>An audit lowers risk. It can’t prove that code is safe, it covers only the version that was read, and it is not investment advice.</div></div>
     <div class="note"><span class="diamond"></span><div>Source manifest SHA-256: <span class="mono">7ceedcba8e48bd1d078b7f4d009928c585e643633e2e534d9a6822ba66c36414</span></div></div>
   </div>
 

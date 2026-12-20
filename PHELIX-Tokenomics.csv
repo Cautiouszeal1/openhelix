@@ -4,10 +4,10 @@ Token name,PHELIX
 Network,BNB Chain (BEP-20)
 Contract,To be published at TGE
 Total supply,1000000000
-Initial circulating supply (TGE),40%
+Planned release at TGE,40%
 Initial FDV (USD),50000000
 Listing price at FDV (USD),0.05
-Initial market cap at TGE (USD),20000000
+Value released at TGE at the initial price (USD),20000000
 Strategic/private round raised (USD),5000000
 Round price (USD),0.025
 Tokens sold in round,200000000
@@ -18,11 +18,11 @@ Community & Rewards,18%,180000000,60%,108000000,0,48,48,"User rewards, staking/p
 Team & Advisors,14%,140000000,0%,0,12,36,48,Core contributors and advisors; 12-month cliff aligns the team long term
 Treasury Reserve,11%,110000000,0%,0,6,42,48,"Audits, infrastructure, operations; governance-reviewed spending"
 Strategic / Private Sale,20%,200000000,20%,40000000,6,18,24,Strategic/private round: $5M raised at $0.025 per PHELIX (200M tokens)
-Liquidity Provision,9%,90000000,100%,90000000,0,0,0,Seeds DEX pools at TGE (LP locked); fully deployed at TGE
+Liquidity Provision,9%,90000000,100%,90000000,0,0,0,Planned for DEX pools at TGE; no lock published yet
 Marketing & Partnerships,6%,60000000,50%,30000000,0,24,24,"Listings, KOLs, partnerships, launch campaigns"
 TOTAL,100%,1000000000,40%,400000000,,,48,
 
-Circulating supply milestones,TGE,Month 12,Month 24,Month 36,Month 48
-Circulating tokens,400000000,519647619,760876190,880438095,1000000000
+Planned release milestones,TGE,Month 12,Month 24,Month 36,Month 48
+Planned released tokens,400000000,519647619,760876190,880438095,1000000000
 % of supply,40.0%,52.0%,76.1%,88.0%,100.0%
 Market cap at initial price (USD),20000000,25982381,38043810,44021905,50000000
